@@ -1,0 +1,12 @@
+# Node / Forge
+node_modules/
+dist/
+build/
+.forge/
+*.log
+.env
+.env.*
+# OS / editors
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,358 @@
+{
+  "team": "Regulatory affairs (RA) and quality assurance (QA) in regulated product companies that build software and track it in Jira (medical-device/SaMD makers first; automotive software suppliers and other regulated software second)",
+  "summary": "Regulated software teams already keep the raw material of their design and release evidence in Jira and Confluence: requirements, specs, tests, bugs, fix versions and issue links. RA/QA still has to hand-assemble the artefacts regulators name (traceability from hazards to requirements to tests, the unresolved-anomalies list, the tested-vs-released version history), usually in spreadsheets and copy-pasted Confluence pages just before a release, submission or audit, when gaps are most expensive. A 3-week Forge app could read that existing data per fix version and show RA/QA, inside Jira and Confluence, which trace chains are broken, which bugs ship unresolved without a rationale, and which verified tests now point at a changed spec, then draft (never sign or certify) an evidence page for human review. This differs from Compliant Workflows for Jira, which audits Jira workflow configuration, because the new app would check the content and links of the work itself at release time.",
+  "who_feels_it": [
+    "RA/QA managers and design-assurance / software quality engineers at SaMD and medical-device software companies (startup to mid-size, roughly 20-500 staff) that run engineering in Jira Cloud and keep specs in Confluence but cannot justify an enterprise ALM such as Jama or Ketryx (assessment)",
+    "Risk management owners (ISO 14971 file owners) who must show each hazard's risk controls are implemented and verified for a given release",
+    "Software release managers / engineering leads who must hand RA a per-release package: version history, unresolved anomalies with rationale, trace coverage",
+    "Functional-safety and ASPICE process owners at automotive Tier-1/Tier-2 software suppliers preparing for ASPICE assessments that check bidirectional traceability and consistency",
+    "Jira admins in regulated life-sciences firms who are asked to 'make Jira audit-ready' (the typical user of workflow-configuration apps such as Compliant Workflows for Jira; a secondary user here)",
+    "External regulatory consultants who prepare 510(k)/De Novo software documentation for small device companies (assessment)"
+  ],
+  "pain_evidence": [
+    {
+      "claim": "FDA's final premarket software guidance asks for traceability linking hazards, software requirements, design specifications and tests, and notes that sponsors may present it as a separate linking document. This is the matrix RA teams must assemble.",
+      "source_url": "https://www.fda.gov/media/153781/download",
+      "source_type": "regulator",
+      "quote": "sponsors may choose to present this traceability in a separate document linking together software requirements specifications, software design specifications, testing and identified hazards",
+      "strength": "strong"
+    },
+    {
+      "claim": "Design controls are a perennial top FDA inspection finding: in CY2014 they were 515 of 3,740 Form 483 observations under 21 CFR 820 (14%). FDA's FY19 design-control breakdown, sourced separately in frequency_and_cost, ranks design changes and risk analysis near the top.",
+      "source_url": "https://fda.gov/media/94574/download",
+      "source_type": "regulator",
+      "quote": "",
+      "strength": "strong"
+    },
+    {
+      "claim": "The same FDA guidance asks for a tabulated list of unresolved software anomalies (known bugs shipped) with impact evaluation and a risk-based rationale for not fixing each one. In Jira terms, these are the open bugs in a fix version, so the list can be derived from Jira data but must be curated.",
+      "source_url": "https://www.fda.gov/media/153781/download",
+      "source_type": "regulator",
+      "quote": "An unresolved software anomaly is a defect that still resides in the software because a sponsor deemed it appropriate not to correct",
+      "strength": "strong"
+    },
+    {
+      "claim": "A practitioner on Atlassian Community reports that keeping product-owner specs traceable when they change mid-sprint, by documenting them in Confluence, failed in practice.",
+      "source_url": "https://community.atlassian.com/t5/Jira-questions/Does-anyone-use-JIRA-for-medical-device-Complaint-Management/qaq-p/1274909",
+      "source_type": "forum",
+      "quote": "We thought to solve this by documenting aspects in Confluence - but ended in a copy-past nightmare.",
+      "strength": "medium"
+    },
+    {
+      "claim": "Users have requested 'tell Jira when a linked Confluence requirements page changes' (suspect-link behaviour) since 2009, and the author lists traceability apps with large install counts (Xray 32,300+, Zephyr 29,335+, RTM 3,646+, R4J 1,940+) as evidence of a native gap. The author is a self-described delivery/PMO leader writing an open letter, not a regulator.",
+      "source_url": "https://community.atlassian.com/forums/Atlassian-Platform-articles/Traceability-for-Atlassian-The-Missing-AI-Enabler-Open-Letter/ba-p/3036514",
+      "source_type": "forum",
+      "quote": "The very first request for automatic notifications in Jira when a linked Confluence requirements page is changed appeared back in 2009 (JRASERVER-19108).",
+      "strength": "medium"
+    },
+    {
+      "claim": "Per a vendor blog (Greenlight Guru, Aug 2026, marketing), audit prep often means reconstructing engineering history after the fact, because hand-maintained matrices go stale once a team ships every sprint.",
+      "source_url": "https://www.greenlight.guru/blog/automated-traceability-requirements-release",
+      "source_type": "vendor",
+      "quote": "Someone has to reconstruct months of engineering history via memory and tribal knowledge.",
+      "strength": "medium"
+    },
+    {
+      "claim": "FDA also expects a software version history that ends with the released version and explains any differences between the last tested build and what shipped. That difference is exactly what slips when fix versions are edited late.",
+      "source_url": "https://www.fda.gov/media/153781/download",
+      "source_type": "regulator",
+      "quote": "This entry should also include any differences between the tested version of software and the released version",
+      "strength": "medium"
+    },
+    {
+      "claim": "Jira is not compliant out of the box for regulated use: an Atlassian public feature request asks for Part 11 electronic-signature support, and a Ketryx vendor blog answers 'Is Jira natively compliant with IEC 62304?' with 'No'. Both point to teams bolting on apps or parallel systems.",
+      "source_url": "https://jira.atlassian.com/browse/JRACLOUD-69893",
+      "source_type": "atlassian",
+      "quote": "",
+      "strength": "weak"
+    }
+  ],
+  "frequency_and_cost": [
+    {
+      "point": "FDA CY2014 data: 1,106 Form 483s and 3,740 observations under 21 CFR 820; design controls (DES) were 515 observations, 14% of the total, behind production/process controls (32%) and CAPA (31%).",
+      "source_url": "https://fda.gov/media/94574/download"
+    },
+    {
+      "point": "An FDA investigator's Sept 2020 presentation of FY19 design-control 483 counts gives design changes 54, design validation 51, risk analysis not performed/inadequate 48, design verification 37, design review 27, design history file 27, design input 21. Change control and risk analysis, the areas a traceability/risk-link tool touches, rank at the top.",
+      "source_url": "https://www.fda.gov/media/142013/download"
+    },
+    {
+      "point": "The QMSR took effect on February 2, 2026, and FDA moved device inspections from QSIT to Compliance Program 7382.850. Assessment: 2026-27 is a period of re-papering procedures and first inspections under the new regime, which raises near-term demand for evidence preparation.",
+      "source_url": "https://www.fda.gov/medical-devices/postmarket-requirements-devices/quality-management-system-regulation-qmsr"
+    },
+    {
+      "point": "Per FDA's QMSR FAQ (as summarised in search results), records such as internal audit, supplier audit and management review reports, previously exempt from FDA review under 820.180(c), can now be reviewed by FDA. This widens what must be inspection-ready.",
+      "source_url": "https://www.fda.gov/medical-devices/quality-management-system-regulation-qmsr/quality-management-system-regulation-frequently-asked-questions"
+    },
+    {
+      "point": "The pain recurs every release: per vendor (marketing) description, agile SaMD teams ship roughly every two weeks, while the traceability matrix is updated by hand and goes stale between updates. No quantified hours were found in sources; time cost remains to be validated with practitioners.",
+      "source_url": "https://www.greenlight.guru/blog/automated-traceability-requirements-release"
+    },
+    {
+      "point": "Demand proxy: an open letter on Atlassian Community cites Marketplace installs of Xray 32,300+, Zephyr 29,335+, RTM 3,646+, Requirement Yogi 2,645+, R4J 1,940+. These are author-reported figures, not verified.",
+      "source_url": "https://community.atlassian.com/forums/Atlassian-Platform-articles/Traceability-for-Atlassian-The-Missing-AI-Enabler-Open-Letter/ba-p/3036514"
+    }
+  ],
+  "domain_rules": [
+    {
+      "rule": "FDA's Quality Management System Regulation (QMSR) became effective February 2, 2026. It amends 21 CFR Part 820 by incorporating ISO 13485:2016 by reference, with FDA-specific additions; FD&C Act requirements control where they conflict.",
+      "why_it_matters": "Design and development obligations now sit in ISO 13485 clause 7.3 and its subclauses. FDA notes the QMSR does not use terms such as 'Design Controls' and 'Design Validation', so app copy should say 'design and development file' rather than only 'DHF'.",
+      "source_url": "https://www.fda.gov/medical-devices/postmarket-requirements-devices/quality-management-system-regulation-qmsr"
+    },
+    {
+      "rule": "Under the QMSR, FDA stopped using QSIT for device inspections and uses the updated Compliance Program 7382.850.",
+      "why_it_matters": "Inspection technique changed in 2026. Teams are unsure what investigators will pull, which pushes them toward on-demand evidence views rather than annual clean-ups (assessment).",
+      "source_url": "https://www.fda.gov/medical-devices/postmarket-requirements-devices/quality-management-system-regulation-qmsr"
+    },
+    {
+      "rule": "FDA guidance 'Content of Premarket Submissions for Device Software Functions' (final, June 14, 2023) replaces the 2005 Level of Concern with Basic vs Enhanced documentation levels. Enhanced applies where a software failure could present a hazardous situation with a probable risk of death or serious injury.",
+      "why_it_matters": "The documentation level determines which artefacts (e.g., the Software Design Specification) must be submitted. An app could tag projects or versions with the level and adapt its checklist, but must not decide the level for the user.",
+      "source_url": "https://www.fda.gov/media/153781/download"
+    },
+    {
+      "rule": "The guidance recommends traceability from each identified hazard to risk control measures in the SRS/SDS and to unit, integration and system tests (example IDs HAZ-XXX47, SRS-XXX, UT-XXX, SYS-XXX). It also asks for documentation of the 'processes, procedures, and tools used to link user needs, system requirements, software requirements, software design specifications, software testing and implemented risk control measures'.",
+      "why_it_matters": "This is the precise chain a Jira link graph can represent. Broken links (hazard with no control, control with no passing test) are the gaps RA must find before submission.",
+      "source_url": "https://www.fda.gov/media/153781/download"
+    },
+    {
+      "rule": "The guidance asks for (a) a software version history ending in the released version, with differences between the tested and released versions assessed, and (b) a table of unresolved anomalies giving description, discovery and root cause, safety/effectiveness impact, outcome and a risk-based rationale for not fixing.",
+      "why_it_matters": "Both artefacts map directly onto Jira fix versions and open bugs. The failure mode is bugs left in or moved out of a version without a recorded rationale, or late changes after the last tested build.",
+      "source_url": "https://www.fda.gov/media/153781/download"
+    },
+    {
+      "rule": "FDA accepts a Declaration of Conformity to the FDA-recognized IEC 62304, including subclauses 5.1.1-5.1.3, 5.1.6-5.1.9, clause 6 (maintenance) and clause 8 (configuration management). IEC 62304 itself expects traceability among system requirements, software requirements, tests and risk controls; secondary sources cite 5.1.1 and 7.3.3, to be verified against a licensed copy.",
+      "why_it_matters": "Configuration management and maintenance clauses mean every release and change needs traceable evidence, not just the first submission.",
+      "source_url": "https://www.fda.gov/media/153781/download"
+    },
+    {
+      "rule": "ISO 14971 risk management: per FDA, ISO 13485:2016 (now incorporated in the QMSR) specifically requires risk management. FDA's software guidance expects verification that each risk control is implemented and effective, shown by tracing hazard to control to test.",
+      "why_it_matters": "The hazard log often lives in a separate tool or spreadsheet (or a Marketplace risk app such as SoftComply), while the controls and tests live in Jira. The links between them are what break.",
+      "source_url": "https://www.fda.gov/medical-devices/postmarket-requirements-devices/quality-management-system-regulation-qmsr"
+    },
+    {
+      "rule": "21 CFR 11.10(e) requires secure, computer-generated, time-stamped audit trails for electronic records, and 11.10(a) requires validation of systems. Part 11 applies where the electronic records are records required by FDA.",
+      "why_it_matters": "If the app writes or stores QMS records (e.g., approved evidence pages or signatures), it enters Part 11 and computer-system-validation territory. A hackathon app should stay read-only and produce drafts, leaving signatures and records of record in the customer's validated system.",
+      "source_url": "https://www.law.cornell.edu/cfr/text/21/11.10"
+    },
+    {
+      "rule": "Automotive SPICE 4.0 groups consistency and bidirectional traceability into common base practices: SYS.2 BP5-6 per UL's pocket guide; SWE.1 traceability between software requirements and system requirements/architecture per UL. ISO 26262-8 clause 6 requires safety requirements to be traceable to their sources (vendor-cited fragment).",
+      "why_it_matters": "Assessors sample trace links for consistency, so the same link-graph checks apply to automotive. Clause numbering should be verified against the VDA PAM and ISO texts before any claim.",
+      "source_url": "https://www.ul.com/sites/default/files/2024-10/Automotive_Spice_Pocket_Guide.pdf"
+    },
+    {
+      "rule": "Framing: Marketplace vendors of Part 11 tooling state that validating the app for the customer's intended use, and the surrounding procedures, remains the customer's responsibility.",
+      "why_it_matters": "A hackathon app must never claim to make a product compliant, validated, or submission-ready. Safe wording is 'helps RA/QA find trace gaps and draft evidence for review'; outputs should be labelled DRAFT and not used as records of the QMS.",
+      "source_url": "https://marketplace.atlassian.com/apps/253749785/sign-for-jira"
+    }
+  ],
+  "existing_solutions": [
+    {
+      "name": "Ketryx Lifecycle Management / Connector for Jira",
+      "where": "Atlassian Marketplace",
+      "what_it_does": "Vendor-described full lifecycle platform for medical device software: connects Jira (plus Git and TestRail) to generate traceability matrices and release documentation, with Part 11 signatures and QMS links. Vendor claims use by 4 of the top 5 medical device manufacturers.",
+      "gap_or_overlap": "Strong overlap on the full problem. It is an enterprise, validated-system product with its own data model and onboarding. Gap for a hackathon entry: a lightweight, read-only, Forge-native gap finder that works on a team's existing links and versions without migrating to a new process (assessment). Do not compete on signatures or generated submission documents.",
+      "url": "https://marketplace.atlassian.com/apps/1228398/ketryx-lifecycle-management-for-jira"
+    },
+    {
+      "name": "SoftComply Risk Manager / Risk Manager Plus",
+      "where": "Atlassian Marketplace",
+      "what_it_does": "Risk registers, FMEA and hazard-analysis templates in Jira, including ISO 14971 templates (vendor listing).",
+      "gap_or_overlap": "Overlaps on risk tables. Gap: per the listing it centres on the risk register itself, not on checking release-scoped hazard-to-control-to-test chain completeness or anomaly rationale (assessment from listing only). A new app should read hazard issues from any source rather than replace the register.",
+      "url": "https://marketplace.atlassian.com/apps/1219692/softcomply-risk-manager-plus"
+    },
+    {
+      "name": "easeRequirements R4J (Requirements Management for Jira)",
+      "where": "Atlassian Marketplace",
+      "what_it_does": "Requirement trees, traceability views, change-impact analysis, baselining and Excel round-tripping on top of Jira issues and links (vendor listing).",
+      "gap_or_overlap": "Overlaps on general traceability and baselines. It is not regulation-specific (no hazard or unresolved-anomaly semantics, no Confluence spec-version checks) according to the listing (assessment).",
+      "url": "https://marketplace.atlassian.com/apps/1213064/r4j-requirements-management-for-jira"
+    },
+    {
+      "name": "Xray Test Management (plus Snapshots for Xray for Confluence reports)",
+      "where": "Atlassian Marketplace",
+      "what_it_does": "Test management with a built-in Requirement-to-Test-to-Execution-to-Defect traceability report. Snapshots renders traceability reports into Confluence.",
+      "gap_or_overlap": "Overlaps on requirement-to-test coverage. Gap: test-centric. It does not cover hazards/risk controls, the anomaly rationale list or spec-change suspect links. A new app should read Xray links where present, not rebuild test management.",
+      "url": "https://marketplace.atlassian.com/apps/1228815/snapshots-integration-with-xray-traceability-extensions"
+    },
+    {
+      "name": "Links Explorer: Traceability Matrix, Hierarchy & Dependency",
+      "where": "Atlassian Marketplace",
+      "what_it_does": "Generic traceability matrix from any JQL filter with export; vendor says free for up to 10 users.",
+      "gap_or_overlap": "Overlaps on matrix display. Gap: generic links with no regulatory meaning (which link must exist for which issue type, release scope, rationale fields, Confluence page versions).",
+      "url": "https://marketplace.atlassian.com/apps/1211120/links-explorer-traceability-matrix-hierarchy-dependency"
+    },
+    {
+      "name": "MedTech Compliance Tracker",
+      "where": "Atlassian Marketplace",
+      "what_it_does": "Listing says it auto-generates IEC 62304 compliance sub-tasks in Jira, with related standards such as ISO 14971 and IEC 62366-1.",
+      "gap_or_overlap": "Overlaps on 'IEC 62304 in Jira' positioning. Based on the listing, it is checklist and task generation rather than evidence derived from actual link and version data (assessment, not tested).",
+      "url": "https://marketplace.atlassian.com/apps/1646512322/medtech-compliance-tracker"
+    },
+    {
+      "name": "Part 11 e-signature apps (Sign for Jira, eSign for Jira/Confluence, SealDoc, Electronic Signature for Jira)",
+      "where": "Atlassian Marketplace",
+      "what_it_does": "Add Part 11-style signatures (meaning, timestamp, re-authentication or PIN) to Jira issues, transitions or Confluence pages, with audit trails and PDF archival (vendor listings).",
+      "gap_or_overlap": "Crowded. A hackathon entry should not do signatures. It can hand off to these apps: a draft evidence page is then approved by the customer's signature tool.",
+      "url": "https://marketplace.atlassian.com/apps/1224071/esign-electronic-signatures-for-confluence"
+    },
+    {
+      "name": "Greenlight Guru and Jama Connect (outside platforms with Jira integrations)",
+      "where": "outside Atlassian",
+      "what_it_does": "Dedicated medtech QMS (Greenlight Guru) and requirements/risk platforms (Jama) that sync Jira items to build design-control traceability and DHF-style documents (vendor marketing).",
+      "gap_or_overlap": "Systems of record. Small teams may not have them, and teams that do still run engineering in Jira. Gap: in-Jira, release-moment visibility for teams without them (assessment).",
+      "url": "https://www.greenlight.guru/product/design-control-software"
+    },
+    {
+      "name": "Jira native issue links + 'Requirements traceability matrix' template",
+      "where": "built into Atlassian",
+      "what_it_does": "Atlassian offers a Jira template for a requirements traceability matrix. Teams link issues and build views with JQL and filters.",
+      "gap_or_overlap": "Provides the raw links but no rule-based gap detection, release scoping, snapshots or spec-change detection. Community answers note Jira has no traceability matrix by default.",
+      "url": "https://www.atlassian.com/software/jira/templates/requirements-traceability-matrix"
+    },
+    {
+      "name": "Compliant Workflows for Jira",
+      "where": "Atlassian Marketplace",
+      "what_it_does": "Admin-portal app that audits Jira workflow configuration (statuses, transitions, user restrictions, required fields) against compliance rules, applies guided fixes, and exports a configuration report for validation.",
+      "gap_or_overlap": "It checks how Jira is configured (the admin's question: 'is my workflow safe?'). It does not inspect the content, links or release scope of the work. A new entry must differ by targeting RA/QA (not admins), operating on issue and Confluence data (links, fix versions, page versions, hazards), and acting at the release or audit moment. It should avoid workflow-config auditing, e-signatures and audit-trail ledgers.",
+      "url": "https://marketplace.atlassian.com/search?query=Compliant%20Workflows%20for%20Jira"
+    }
+  ],
+  "atlassian_data_available": [
+    {
+      "data": "Issue links between requirements, design items, tests, bugs and hazards (link types such as 'verifies', 'mitigates', 'implements', set up by the customer)",
+      "product": "Jira",
+      "api_or_module": "REST v3 Issue links (POST /rest/api/3/issueLink, GET/DELETE /rest/api/3/issueLink/{linkId}), issue link types; Forge events avi:jira:created:issuelink and avi:jira:deleted:issuelink",
+      "feasibility_note": "Core of the trace graph. The link payload is read:jira-work scoped, and Forge supports issue links within a single Jira site only, so cross-site traces are out of scope. Link-type naming varies by customer, so the app needs a mapping screen.",
+      "source_url": "https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-links/"
+    },
+    {
+      "data": "Fix versions / releases: version metadata, related issue counts, unresolved issue count, related work; release lifecycle events",
+      "product": "Jira",
+      "api_or_module": "REST v3 Project versions (GET /rest/api/3/version/{id}, /relatedIssueCounts, /unresolvedIssueCount, /relatedwork); Forge events avi:jira:released:version, avi:jira:updated:version, avi:jira:created:version, avi:jira:merged:version",
+      "feasibility_note": "Scopes every check to a release. avi:jira:released:version fires after release, so the app can snapshot evidence at release but cannot block it. A pre-release check must be on demand or on a schedule (assessment). Open bugs per version would come from JQL issue search (endpoint not separately verified here).",
+      "source_url": "https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-project-versions/"
+    },
+    {
+      "data": "Issue lifecycle changes (status, fields such as a custom 'Safety class', 'Hazard ID', 'Anomaly rationale' or 'Verified against spec version')",
+      "product": "Jira",
+      "api_or_module": "Forge events avi:jira:created:issue / avi:jira:updated:issue; Issue fields and issue properties REST groups (listed in REST v3 navigation)",
+      "feasibility_note": "Custom fields hold regulatory attributes, and issue properties could store app-only data such as the spec version a test was verified against. Field IDs differ per site, so configuration is needed.",
+      "source_url": "https://developer.atlassian.com/platform/forge/events-reference/jira/"
+    },
+    {
+      "data": "Confluence spec pages (SRS/SDS, risk management plan) and their version history",
+      "product": "Confluence",
+      "api_or_module": "REST v2 GET /pages/{id}/versions and GET /pages/{page-id}/versions/{version-number}; Forge events avi:confluence:updated:page, avi:confluence:created:page",
+      "feasibility_note": "Enables 'suspect link' detection. When a linked spec page gets a new version after the linked test passed, the app flags the test for re-review. Feasible in 3 weeks with page-ID links stored on issues (assessment).",
+      "source_url": "https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-version/"
+    },
+    {
+      "data": "Confluence page-change event stream for living docs and pages",
+      "product": "Confluence",
+      "api_or_module": "Forge Confluence events (pages: created/updated/deleted; live docs: initialized/started/snapshotted)",
+      "feasibility_note": "Live docs emit snapshot events rather than discrete versions, so the app should treat 'snapshotted' as a version boundary or restrict v1 to classic pages (assessment).",
+      "source_url": "https://developer.atlassian.com/platform/forge/events-reference/confluence/"
+    },
+    {
+      "data": "App-side storage for per-release snapshots of trace state",
+      "product": "Jira",
+      "api_or_module": "Forge storage (storage.set / secret storage)",
+      "feasibility_note": "Store a point-in-time trace snapshot when a version is released, labelled as a non-authoritative draft. Watch storage size and rate limits for large link graphs (see Forge storage limits).",
+      "source_url": "https://developer.atlassian.com/platform/forge/runtime-reference/storage-api/"
+    }
+  ],
+  "problem_statements": [
+    {
+      "statement": "An RA/QA lead at a SaMD company struggles to confirm a release is evidence-complete because hazard-to-requirement-to-test links, open bugs and the version's history are scattered across Jira issues, fix versions and Confluence spec pages; an app could bring a per-fix-version 'release evidence gap check' to the Jira release page and a draft Confluence evidence page at the moment the release is being prepared, so they can chase broken trace chains and missing anomaly rationales before release or submission.",
+      "target_user": "RA/QA lead or software quality engineer at a 20-500 person SaMD / device-software company on Jira Cloud + Confluence",
+      "pain_moment": "The days before tagging a software release or assembling a 510(k)/De Novo software section, when the FDA-named artefacts (traceability, unresolved anomalies, version history) are compiled by hand",
+      "context_used": "Jira fix versions and unresolved counts, issue links by type, bug issues and a rationale custom field, Confluence spec page IDs and versions, avi:jira:released:version event for snapshot",
+      "idea_shape": "Govern",
+      "category_2026": "Specialized Industries",
+      "bonus_fit": [
+        "Rovo agent",
+        "Marketplace"
+      ],
+      "checks": {
+        "needs_atlassian_data": "yes: everything comes from versions, links, bugs and Confluence pages the engineers already keep",
+        "one_specific_user": "yes: the RA/QA owner of a release's design and development evidence",
+        "demo_in_3_min": "yes: pick version 2.3, see 3 red chains plus 2 bugs without rationale, fix one link, regenerate the draft page",
+        "buildable_in_3_weeks": "yes: read-only graph walk over REST plus Custom UI plus a Confluence page draft; configurable link-type mapping is the main effort",
+        "different_from_existing": "partly: Ketryx covers this end-to-end as an enterprise platform, and Compliant Workflows audits configuration, not data; differs by being a lightweight, Forge-native, release-scoped gap finder on existing data"
+      },
+      "risks": "Must be framed as a gap-finding and drafting aid, never 'compliant', 'validated' or 'submission-ready'. Output labelled DRAFT for qualified review; not a record of the QMS. Link conventions vary by customer, so a mapping UI is needed. Ketryx and others may already do this, so judges need a crisp 'no migration, read-only, in your release page' story. Demo data must look realistic (hazards, SRS and tests)."
+    },
+    {
+      "statement": "A risk-management owner struggles to show that every hazard's risk controls are implemented and verified in the current release because the hazard log (a risk app or Hazard issue type) links inconsistently to requirements and tests in Jira; an app could bring a hazard-to-control-to-test chain view with pass/fail status per fix version into the hazard issue panel at risk-review meetings, so they can close or justify gaps before the risk management report is signed.",
+      "target_user": "ISO 14971 risk management file owner / safety engineer",
+      "pain_moment": "Pre-release risk review, and updating the risk management report after design changes",
+      "context_used": "Hazard issues (custom type or SoftComply items), 'mitigates'/'verifies' links, test-result status or Xray executions, fix versions",
+      "idea_shape": "Visualize",
+      "category_2026": "Specialized Industries",
+      "bonus_fit": [
+        "Rovo agent",
+        "Marketplace"
+      ],
+      "checks": {
+        "needs_atlassian_data": "yes: the chain is made of Jira links and statuses",
+        "one_specific_user": "yes: the risk file owner",
+        "demo_in_3_min": "yes: hazard panel shows a control with no passing test in v2.3",
+        "buildable_in_3_weeks": "yes: subset of statement 1's graph walk",
+        "different_from_existing": "partly: SoftComply manages the register, Xray covers requirement-to-test; the release-scoped hazard-chain completeness check is the gap (assessment)"
+      },
+      "risks": "Narrower than statement 1 and overlaps SoftComply's audience. Must not compute or judge risk acceptability (a clinical/engineering decision). Reading third-party app data (SoftComply, Xray) may need their APIs; v1 should use plain Jira issues."
+    },
+    {
+      "statement": "A software quality engineer struggles to know which passed verification tests are now stale because requirement and spec pages in Confluence keep changing after the linked Jira tests passed, and Jira gets no signal (users have asked since 2009); an app could flag 'suspect' tests in the Jira issue view and a per-release list the moment a linked Confluence page gets a new version, so they can re-review or re-run before release.",
+      "target_user": "Software QA / V&V engineer (also ASPICE process owners checking consistency)",
+      "pain_moment": "Mid-sprint spec edits after verification, discovered late at release or by an auditor",
+      "context_used": "Confluence page versions and avi:confluence:updated:page events, Jira issues storing the spec page ID and version at verification time (issue property), fix versions",
+      "idea_shape": "Connect",
+      "category_2026": "Software Teams",
+      "bonus_fit": [
+        "Marketplace",
+        "Teamwork Graph"
+      ],
+      "checks": {
+        "needs_atlassian_data": "yes: needs both Confluence version history and Jira links",
+        "one_specific_user": "yes: the V&V engineer who owns test evidence",
+        "demo_in_3_min": "yes: edit the SRS page live, watch the linked test turn 'suspect' in Jira",
+        "buildable_in_3_weeks": "yes: event trigger plus property write plus panel; fewer moving parts than statement 1",
+        "different_from_existing": "partly: suspect links exist in Jama/Polarion-style ALMs, but no Jira-Confluence Forge app offering it was found in this research (not exhaustively checked; Requirement Yogi not reviewed)"
+      },
+      "risks": "Not regulation-specific on its own, so it could read as a generic dev tool. Noise from trivial page edits needs a 'material change' toggle or diff threshold. Best used as a feature inside statement 1."
+    },
+    {
+      "statement": "An RA manager facing an FDA inspection or notified-body audit struggles to answer sampled questions ('show the design changes in 2.3 and their verification') quickly because the answers sit across Jira links, version history and Confluence pages; a Rovo agent could answer with cited issue keys, page versions and trace chains in Confluence or Jira chat during audit prep, so they can produce evidence on request and spot gaps before the auditor does.",
+      "target_user": "RA manager / QA audit-prep coordinator",
+      "pain_moment": "Audit or inspection prep, and front-room/back-room support during the audit",
+      "context_used": "Same graph as statement 1 exposed as Rovo actions (get trace chain, list unresolved anomalies for version, list spec changes since tested)",
+      "idea_shape": "Decide",
+      "category_2026": "Specialized Industries",
+      "bonus_fit": [
+        "Rovo agent",
+        "MCP",
+        "Marketplace"
+      ],
+      "checks": {
+        "needs_atlassian_data": "yes: entirely Jira/Confluence-sourced",
+        "one_specific_user": "yes: audit-prep coordinator",
+        "demo_in_3_min": "yes: ask 3 audit questions, get cited answers",
+        "buildable_in_3_weeks": "partly: depends on statement 1's actions existing first",
+        "different_from_existing": "partly: AI audit assistants are emerging; grounded Forge actions over the release trace graph are less common (assessment)"
+      },
+      "risks": "Hallucination is unacceptable in audits. Every answer must cite issue keys and page versions, refuse when data is missing, and never be presented to an auditor as an official record. Best as a layer on statement 1."
+    }
+  ],
+  "recommended_statement": "Statement 1 (release evidence gap check per fix version), with statement 3's suspect-spec detection and statement 4's Rovo agent as layered features (assessment). Reasons: (a) it maps one-to-one onto artefacts FDA's June 2023 software guidance names (hazard-to-SRS/SDS-to-test traceability, unresolved anomalies with rationale, tested-vs-released version history), which gives judges a credible, specific Potential Impact story; (b) all inputs already exist in Jira and Confluence and are reachable via verified REST endpoints and Forge events (issue links, project versions, avi:jira:released:version, Confluence page versions, avi:confluence:updated:page); (c) it demos well in 3 minutes; (d) it is clearly different from Compliant Workflows, which audits workflow configuration for admins, while this checks the content of the work for RA/QA at release time and avoids e-signatures and audit ledgers, both crowded or already rewarded. Safe framing: 'finds traceability gaps and drafts evidence for your review'. It is read-only on Jira data, its outputs are marked DRAFT and are not records of the QMS, and it does not make a product, submission or system compliant or validated; validation for intended use stays with the customer.",
+  "open_questions": [
+    "How do RA/QA teams actually model hazards and risk controls in Jira today (custom issue types, a SoftComply-style app, or a spreadsheet outside Jira)? This decides whether a v1 can read hazards at all.",
+    "Which link-type conventions are most common ('verifies', 'mitigates', 'tested by', Xray's built-in links)? Is a mapping UI acceptable, or do users want a template project?",
+    "How many hours per release do RA/QA spend assembling the traceability matrix, unresolved-anomaly list and version history? No quantified figure was found; interview 3-5 SaMD QA leads.",
+    "Do small SaMD companies (the likely buyers) already own Ketryx, Greenlight Guru or Jama? If so, is an in-Jira gap check still wanted as a pre-check?",
+    "Would QA accept a non-validated helper app that only reads data and drafts pages, or does any tool touching design evidence trigger their computer-software-validation procedure (ISO 13485 clause 4.1.6)? The clause reference is not verified in this research.",
+    "Confirm IEC 62304 clause wording (5.1.1, 5.8 release, 7.3.3 traceability) and ISO 26262-8 clause 6 / ASPICE 4.0 base-practice numbering against licensed texts before using clause numbers in the app or demo.",
+    "Is the Confluence-to-Jira 'suspect link' gap still unsolved in current Marketplace apps (e.g., Requirement Yogi, R4J)? This was not checked in depth.",
+    "For automotive: would ASPICE assessors value a release-scoped bidirectional-consistency check from Jira, or do suppliers mostly use Polarion/codebeamer, which makes Jira the minority?"
+  ]
+}

@@ -1,0 +1,412 @@
+{
+  "team": "In-house legal & privacy (privacy counsel, DPO, product counsel, AI governance lead, legal ops) at companies whose product and engineering teams plan in Jira and write specs in Confluence",
+  "summary": "Privacy and legal reviews (GDPR DPIAs and data protection by design, EU AI Act transparency and risk checks, records of processing, licence and claims reviews) are legally due before a feature ships, but the signal that a feature needs one sits in Jira epics and Confluence specs that legal does not watch, so reviews start late or never; regulators have publicly called out launches where the assessment came too late (Irish DPC on Facebook Dating, ICO on Snap My AI). Existing tools either live outside Atlassian and wait for someone to start an assessment (OneTrust, TerraTrue), scan code after it is written (Privado, Relyance), or are manual registers and generic intake portals inside Atlassian (Model Inventory for Jira, the JSM legal template). Assessment: a Forge app that screens new and changed epics and their linked specs against DPIA and AI Act triggers, opens a pre-filled request in the legal JSM project linked to the epic, and tracks sign-off through to the release would put the review at spec time, using only data already in Jira, Confluence and JSM. The timing is good: AI Act Article 50 transparency duties have applied since 2 August 2026, while high-risk obligations were pushed to 2 December 2027 and 2 August 2028 by the AI Omnibus.",
+  "who_feels_it": [
+    "Privacy counsel / DPO / privacy program manager in a small team (often 1-5 people) at EU-facing SaaS and consumer-app companies of roughly 200-5,000 employees that run Jira and Confluence (assessment of typical size; IAPP reports a median privacy budget of USD375,000)",
+    "Product counsel who supports several product squads and learns about launches from Slack, demos or release notes",
+    "AI governance lead, frequently the privacy team itself (IAPP 2024: 55% of privacy professionals are responsible for AI governance), who must know which shipped features are chatbots, generate synthetic content, or fall into Annex III areas",
+    "Legal operations manager who runs the legal JSM service desk and triages requests that arrive without context",
+    "Product managers and engineering managers whose launches get blocked or reworked by late legal findings",
+    "Higher-exposure verticals: HR-tech and edtech (employment and education are Annex III high-risk areas), health and fintech apps, products used by children, companies under regulator orders that require a privacy review of each product change"
+  ],
+  "pain_evidence": [
+    {
+      "claim": "The Irish Data Protection Commission learned of Facebook Dating's EU launch only days before it, received no DPIA documentation when first contacted, and the roll-out was postponed: a regulator-visible case of privacy review arriving too late.",
+      "source_url": "https://techcrunch.com/?p=1945884",
+      "source_type": "news",
+      "quote": "We were very concerned that this was the first that we'd heard from Facebook Ireland about this new feature",
+      "strength": "strong"
+    },
+    {
+      "claim": "The UK ICO investigated Snap because it had not adequately assessed data protection risks of its generative AI chatbot before launch, and closed the case only after a revised DPIA; it warned all organisations to assess risks before bringing products to market.",
+      "source_url": "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2024/05/ico-warns-organisations-must-not-ignore-data-protection-risks-as-it-concludes-snap-my-ai-chatbot-investigation/",
+      "source_type": "regulator",
+      "quote": "Our investigation into 'My AI' should act as a warning shot for industry.",
+      "strength": "strong"
+    },
+    {
+      "claim": "The ICO decision records that Snap's preliminary enforcement notice concerned failing to carry out an Article 35(7)-compliant DPIA before launching My AI, and that an important error was repeated across four DPIA versions without being caught.",
+      "source_url": "https://ico.org.uk/media2/migrated/4029988/snap-my-ai-non-confidential-decision-21-may-2024-20240619-redacted.pdf",
+      "source_type": "regulator",
+      "quote": "",
+      "strength": "strong"
+    },
+    {
+      "claim": "The FTC's 2019 order made a per-change privacy review a legal obligation for Facebook, with documented decisions and quarterly reports: the same 'review every product change before release' pattern a Jira-native tool would support.",
+      "source_url": "https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook",
+      "source_type": "regulator",
+      "quote": "Facebook must conduct a privacy review of every new or modified product, service, or practice before it is implemented",
+      "strength": "strong"
+    },
+    {
+      "claim": "IAPP Privacy Governance Report 2024 (professional body survey): 70% of respondents said limited privacy skills or resources limited their ability to deliver; 55% are responsible for AI governance and 81% have taken on extra responsibilities beyond privacy.",
+      "source_url": "https://assets.contentstack.io/v3/assets/bltd4dd5b2d705252bc/blt201a85a6d13d0d6c/privacy_governance_report_2024_infographic.pdf",
+      "source_type": "other",
+      "quote": "lack of or limited availability of the right privacy skills or resources on their team limited their ability to deliver on objectives",
+      "strength": "strong"
+    },
+    {
+      "claim": "An IAPP practitioner column (June 2026) says AI governance is landing on privacy teams by default and that standard privacy intake forms miss AI-specific questions such as training data and deletion.",
+      "source_url": "https://iapp.org/news/a/when-ai-governance-lands-on-privacy-s-desk",
+      "source_type": "other",
+      "quote": "ask questions that a standard privacy intake form may not capture",
+      "strength": "medium"
+    },
+    {
+      "claim": "Vendor evidence that privacy reviews start in Jira: TerraTrue said nearly 70% of privacy reviews on its platform during beta were initiated in Jira, which is why it built a two-way Jira integration (2022 press release).",
+      "source_url": "https://markets.financialcontent.com/clarkebroadcasting.mymotherlode/article/webwire-2022-6-23-terratrue-launches-collection-of-software-security-and-cloud-integrations",
+      "source_type": "vendor",
+      "quote": "",
+      "strength": "medium"
+    },
+    {
+      "claim": "Records of processing drift from what is shipped: a privacy-tech vendor says RoPAs take months to build, are usually updated once a year, and that privacy teams often learn of software changes only after an incident.",
+      "source_url": "https://privado.ai/post/privacy-code-scanning",
+      "source_type": "vendor",
+      "quote": "most RoPAs are out-of-date before they're even done",
+      "strength": "medium"
+    },
+    {
+      "claim": "IAPP's EU Digital Laws Report reports that nearly 7 in 10 businesses have difficulty understanding their AI Act obligations (seen in search results; not opened in full).",
+      "source_url": "https://iapp.org/resources/article/eu-digital-laws-report",
+      "source_type": "other",
+      "quote": "",
+      "strength": "medium"
+    },
+    {
+      "claim": "Product-triggered open-source licence risk is common: Black Duck's 2025 OSSRA found licence conflicts in 56% of 965 audited commercial codebases, and later coverage of the 2026 edition reports two-thirds, partly blamed on AI-generated code.",
+      "source_url": "https://www.nasdaq.com/press-release/new-black-duck-report-86-commercial-codebases-contain-vulnerable-open-source-exposing",
+      "source_type": "vendor",
+      "quote": "",
+      "strength": "medium"
+    }
+  ],
+  "frequency_and_cost": [
+    {
+      "point": "IAPP Privacy Governance Report 2024, as presented by vendor Keepabl: organisations with 1,000-25,000 employees run roughly 170 to 310 impact assessments a year; those with 100-1,000 employees about 25; European organisations about three times as many as North American ones (secondary, not checked against the full report).",
+      "source_url": "https://keepabl.com/news/top-traps-with-assessments-gdpr-privacy/"
+    },
+    {
+      "point": "IAPP 2024: median privacy budget flat at USD375,000 for the third year; organisations process on average 4,935 privacy compliance metrics a year; only 38% of respondents work at companies with current privacy recruitment plans.",
+      "source_url": "https://assets.contentstack.io/v3/assets/bltd4dd5b2d705252bc/blt201a85a6d13d0d6c/privacy_governance_report_2024_infographic.pdf"
+    },
+    {
+      "point": "Release cadence outpaces review cadence: Privado cites a 2021 DevOps.com figure that over 42% of engineers release at least monthly, against RoPAs typically updated once a year (vendor).",
+      "source_url": "https://privado.ai/post/privacy-code-scanning"
+    },
+    {
+      "point": "IAPP Salary and Jobs Report 2025-26 (search result): 68% of privacy professionals have taken on AI governance responsibilities, adding AI feature reviews to the same small teams.",
+      "source_url": "https://iapp.org/resources/article/salary-survey-summary"
+    },
+    {
+      "point": "Cost of getting it wrong: the FTC's 2019 Facebook settlement combined a USD5 billion penalty with a mandatory privacy review of every new or modified product; the Irish DPC's intervention delayed Facebook Dating's EU launch; the ICO threatened to stop Snap processing UK users' data for My AI until a compliant DPIA was provided.",
+      "source_url": "https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook"
+    },
+    {
+      "point": "Black Duck OSSRA 2025: 56% of audited codebases had licence conflicts and 33% had components with no licence or customised licence terms; nearly 30% of conflicts came from transitive dependencies (vendor, per search results).",
+      "source_url": "https://www.nasdaq.com/press-release/new-black-duck-report-86-commercial-codebases-contain-vulnerable-open-source-exposing"
+    }
+  ],
+  "domain_rules": [
+    {
+      "rule": "GDPR Article 35(1): a DPIA must be carried out prior to processing likely to result in high risk. Article 35(3) always requires one for systematic and extensive profiling with significant effects, large-scale special category data, and large-scale public monitoring.",
+      "why_it_matters": "The duty is timed 'prior to the processing', so a review that starts at release is already late; the three mandatory cases are concrete triggers an app can screen for in spec text.",
+      "source_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/data-protection-impact-assessments-dpias/when-do-we-need-to-do-a-dpia/"
+    },
+    {
+      "rule": "EDPB/WP29 nine high-risk criteria (e.g. evaluation or scoring, systematic monitoring, large scale, vulnerable data subjects, innovative technology): in most cases two criteria indicate a DPIA is needed, sometimes one is enough. National regulators publish their own Article 35(4) lists (the ICO's has ten items, including innovative technology, biometrics, tracking and targeting children).",
+      "why_it_matters": "This is a checklist-style screening rule that maps well to an automated first pass, but lists differ by country and the 'one factor may be enough' caveat means the app must flag, not decide.",
+      "source_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/data-protection-impact-assessments-dpias/when-do-we-need-to-do-a-dpia/"
+    },
+    {
+      "rule": "GDPR Article 25 and EDPB Guidelines 4/2019 (v2.0, October 2020): data protection by design and by default must be implemented both at the time the means of processing are determined and during processing, and considered early when planning a new processing activity.",
+      "why_it_matters": "Design decisions are recorded in Confluence specs and Jira epics; Article 25 points legal at exactly that planning moment, not at release.",
+      "source_url": "https://www.edpb.europa.eu/documents/guideline/guidelines-42019-on-article-25-data-protection-by-design-and-by-default_en"
+    },
+    {
+      "rule": "GDPR Article 30 records of processing must be maintained; the current exemption for organisations under 250 employees is narrow. The Digital Omnibus proposal (November 2025) would raise the threshold to 750 and replace national DPIA lists with EDPB EU-wide lists; per search results the Council adopted its mandate on 21 October 2026 and Parliament's position is pending, so these changes are not law yet.",
+      "why_it_matters": "Each shipped feature that adds data categories, purposes or processors should update the RoPA; screening rules must be configurable because the DPIA lists may change during the app's life.",
+      "source_url": "https://legal247.no/en/insights/digital-omnibus-gdpr/"
+    },
+    {
+      "rule": "GDPR Article 36: if a DPIA shows high residual risk that cannot be mitigated, the controller must consult the supervisory authority before processing (central to the ICO's Snap My AI case).",
+      "why_it_matters": "A late DPIA that finds high residual risk can add a regulator consultation to the critical path of a launch, which is the costliest form of 'too late'.",
+      "source_url": "https://ico.org.uk/media2/migrated/4029988/snap-my-ai-non-confidential-decision-21-may-2024-20240619-redacted.pdf"
+    },
+    {
+      "rule": "EU AI Act timeline after the AI Omnibus (agreed May 2026, published in the Official Journal 24 July 2026): prohibitions and AI literacy since 2 Feb 2025; GPAI rules since 2 Aug 2025; general application including Article 50 transparency from 2 Aug 2026; a new prohibition and an Article 50(2) transitional obligation for certain existing systems from 2 Dec 2026; Annex III high-risk obligations from 2 Dec 2027; Annex I (products) from 2 Aug 2028.",
+      "why_it_matters": "Transparency duties for chatbots and generated content already apply to features shipping now, while high-risk duties are 12-20 months away: a window to build classification into planning before the bigger deadlines.",
+      "source_url": "https://fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under-the-ai-omnibus"
+    },
+    {
+      "rule": "Commission announcement of the AI Omnibus deal: high-risk rules for biometrics, critical infrastructure, education, employment, migration, asylum and border control apply from 2 December 2027; for AI in products such as lifts or toys from 2 August 2028.",
+      "why_it_matters": "A product team adding AI to CV screening, proctoring or similar features is in an Annex III area; screening epics for these domains is a high-value early warning.",
+      "source_url": "https://digital-strategy.ec.europa.eu/en/news/eu-agrees-simplify-ai-rules-boost-innovation-and-ban-nudification-apps-protect-citizens"
+    },
+    {
+      "rule": "AI Act Article 50(1): providers must design AI systems that interact directly with people so that people are informed they are interacting with an AI system, from the first interaction, unless obvious to a reasonably well-informed person; background or machine-to-machine systems are out of scope.",
+      "why_it_matters": "A disclosure requirement translates directly into a UX acceptance criterion that can be added to the Jira epic before build, instead of a legal finding after launch.",
+      "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50"
+    },
+    {
+      "rule": "Open-source licence obligations are contractual (no regulator), and conflicts often arrive through transitive dependencies (nearly 30% of conflicts in Black Duck's 2025 audits).",
+      "why_it_matters": "Licence review is product-triggered but detected best from code and dependency manifests (Bitbucket/CI), which is weaker for a Jira/Confluence-only demo; assessment: treat as a secondary trigger.",
+      "source_url": "https://www.nasdaq.com/press-release/new-black-duck-report-86-commercial-codebases-contain-vulnerable-open-source-exposing"
+    }
+  ],
+  "existing_solutions": [
+    {
+      "name": "Jira Service Management legal service management template",
+      "where": "built into Atlassian",
+      "what_it_does": "Free JSM template: a legal request portal with customisable request types (examples: contract creation, policy reviews, intellectual property), a workflow with an approval stage, automation for simple requests, queues, SLA reporting and a knowledge base.",
+      "gap_or_overlap": "Overlap on intake and tracking. Gap: no privacy, DPIA, AI or product-review request types, and no link to engineering work; it relies on someone remembering to file a request. It is the natural place for a new app to deliver pre-filled requests.",
+      "url": "https://www.atlassian.com/software/jira/templates/legal-service-management"
+    },
+    {
+      "name": "OneTrust PIA & DPIA Automation",
+      "where": "outside Atlassian",
+      "what_it_does": "Enterprise privacy platform with assessment templates (PIA, DPIA, privacy by design), event and API triggers for assessments, and ITSM integration that creates Jira or ServiceNow tickets for privacy tasks identified in OneTrust.",
+      "gap_or_overlap": "Overlap on assessment workflow. Gap: Jira is mainly a downstream ticket sink; starting an assessment from a Jira epic needs custom API triggers; product teams must leave Jira for questionnaires; enterprise price point (assessment). A Jira-native screener could hand off to OneTrust rather than compete.",
+      "url": "https://docs.onetrust.com/en/privacy-automation/assessment-automation/introduction-to-assessment-automation/implementation-best-practices-pia--dpia-automation-and-data-mapping-automation"
+    },
+    {
+      "name": "TerraTrue",
+      "where": "outside Atlassian",
+      "what_it_does": "Launch-based privacy and security review platform; its 2022 Jira integration let users kick off a privacy review from a Jira issue, pre-fill launch questionnaires, sync status both ways and turn review action items into Jira tickets. Ironclad also triggers TerraTrue assessments from contract data.",
+      "gap_or_overlap": "Closest conceptual competitor. Gap: a separate platform that still needs a person to start the review; the evidence found is a 2022 press release and current features are unverified.",
+      "url": "https://markets.financialcontent.com/clarkebroadcasting.mymotherlode/article/webwire-2022-6-23-terratrue-launches-collection-of-software-security-and-cloud-integrations"
+    },
+    {
+      "name": "Privado / Relyance AI (privacy code scanning)",
+      "where": "outside Atlassian",
+      "what_it_does": "Static analysis of source code in CI to discover personal-data flows, build data maps and inventories, and raise developer tickets (Privado mentions ticketing systems such as Jira).",
+      "gap_or_overlap": "Gap: detects after code is written, needs repository access, does not read Confluence specs or roadmap, and does not cover AI Act transparency, claims or contract commitments. Complementary: spec-time screening comes earlier.",
+      "url": "https://privado.ai/post/privacy-code-scanning"
+    },
+    {
+      "name": "Model Inventory for Jira / AI Act Compliance Model Inventory for Jira (CloseIT)",
+      "where": "Atlassian Marketplace",
+      "what_it_does": "AI model registry in Jira with EU AI Act risk classification, FRIA templates, governance work items and dashboards; Confluence document linking in the Advanced edition.",
+      "gap_or_overlap": "Overlap on AI Act classification. Gap: manual registration through a wizard; no detection of AI features from work items or specs; no GDPR/DPIA screening; 2 installs and no reviews when checked.",
+      "url": "https://marketplace.atlassian.com/apps/3233244599/model-inventory-for-jira"
+    },
+    {
+      "name": "AI Clearance - AI Tool Access Requests & Governance for Jira",
+      "where": "Atlassian Marketplace",
+      "what_it_does": "Routes employee requests to use AI tools through JSM approvals and records who decided, why and for how long (per search results).",
+      "gap_or_overlap": "Covers internal AI tool use, not AI features built into the company's own product. Shows that AI governance intake in JSM is an established pattern.",
+      "url": "https://marketplace.atlassian.com/apps/1693650893/ai-clearance-ai-tool-access-requests-governance-for-jira?hosting=cloud&tab=overview"
+    },
+    {
+      "name": "GDPR / DLP apps for Jira and JSM (e.g. Data Protection and Security for Jira; GDPR for Service Management)",
+      "where": "Atlassian Marketplace",
+      "what_it_does": "Find and redact personal data stored in Jira and Confluence, handle data-subject requests, anonymise users and track privacy-policy acceptance.",
+      "gap_or_overlap": "About protecting personal data inside Atlassian, not reviewing the product changes that engineering plans in Atlassian. No Marketplace app found that produces or triggers DPIAs.",
+      "url": "https://marketplace.atlassian.com/apps/1218962/data-protection-and-security-for-jira-dlp-gdpr-pii"
+    },
+    {
+      "name": "Ironclad (CLM) with Jira Automation",
+      "where": "outside Atlassian",
+      "what_it_does": "Ironclad's developer docs show launching an Ironclad contract workflow from a Jira issue using Jira automation rules (storing the workflow ID and URL back on the issue), or via Zapier.",
+      "gap_or_overlap": "Contract-centric: no screening of product changes, and no found feature linking contractual delivery commitments to Jira epics and release dates.",
+      "url": "https://developer.ironcladapp.com/docs/launch-ironclad-workflow-from-jira-automation-rule"
+    },
+    {
+      "name": "Appvibe Legal Management and Pact - Contract Management",
+      "where": "Atlassian Marketplace",
+      "what_it_does": "Legal case tracking with a document vault and risk assessment (Appvibe, free), and contract lifecycle and e-signature as Jira items (Pact).",
+      "gap_or_overlap": "Legal-team-centric matter and contract management; no detection of product changes needing review.",
+      "url": "https://marketplace.atlassian.com/apps/1236509/appvibe-legal-management"
+    },
+    {
+      "name": "Checkbox (legal front door)",
+      "where": "outside Atlassian",
+      "what_it_does": "Legal intake and triage platform; its marketing argues legal teams outgrow Jira because Jira lacks legal workflows, dedicated intake portals and legal KPIs.",
+      "gap_or_overlap": "Counter-positioning to note (vendor marketing): some legal teams prefer non-Jira tools. Assessment: the app should serve legal inside JSM and Confluence without making counsel live in engineering boards.",
+      "url": "https://checkbox.ai/blog/why-legal-teams-outgrow-jira-the-checkbox-advantage"
+    }
+  ],
+  "atlassian_data_available": [
+    {
+      "data": "Epics and stories: summary, description, labels, components, issue type and custom fields, including changes over time",
+      "product": "Jira",
+      "api_or_module": "Forge triggers avi:jira:created:issue and avi:jira:updated:issue (update payload includes a changelog with from/to values); REST GET/POST /rest/api/3/search/jql (enhanced JQL search with nextPageToken paging)",
+      "feasibility_note": "Fully available on the free demo site. Create events carry no changelog; the old /rest/api/3/search endpoint has been removed, so use /search/jql.",
+      "source_url": "https://developer.atlassian.com/platform/forge/events-reference/jira/"
+    },
+    {
+      "data": "Release plans: versions, fixVersions, release and unrelease events",
+      "product": "Jira",
+      "api_or_module": "Forge triggers avi:jira:created:version, avi:jira:updated:version, avi:jira:released:version; fixVersions changes appear in the avi:jira:updated:issue changelog",
+      "feasibility_note": "Enables a 'legal readiness' check when items are added to a release or the version is released. The release event cannot block a release, so a block needs a workflow validator or a pre-release check.",
+      "source_url": "https://developer.atlassian.com/platform/forge/events-reference/jira/"
+    },
+    {
+      "data": "Links between epics and review requests",
+      "product": "Jira",
+      "api_or_module": "Forge triggers avi:jira:created:issuelink and avi:jira:deleted:issuelink (source and destination issue IDs, link type)",
+      "feasibility_note": "Same-instance links only, which is fine when JSM and Jira software projects share a site, as on the demo site.",
+      "source_url": "https://developer.atlassian.com/platform/forge/events-reference/jira/"
+    },
+    {
+      "data": "Workflow gates: conditions and validators on transitions (e.g. to Done or Ready for release)",
+      "product": "Jira",
+      "api_or_module": "Forge workflow condition, validator and post-function modules (the events reference documents avi:jira:failed:expression and post-function payloads)",
+      "feasibility_note": "Can block a transition until the linked legal request is resolved. Validator module details were not opened in this research; confirm on developer.atlassian.com.",
+      "source_url": "https://developer.atlassian.com/platform/forge/events-reference/jira/"
+    },
+    {
+      "data": "Specs, PRDs and design docs: page body, labels and updates",
+      "product": "Confluence",
+      "api_or_module": "Forge triggers avi:confluence:created:page, avi:confluence:updated:page, avi:confluence:added:label; REST v2 GET /wiki/api/v2/pages/{id} (body via body-format), GET /spaces/{id}/pages, GET /labels/{id}/pages; scope read:page:confluence",
+      "feasibility_note": "Event payloads carry IDs and metadata only, so the app fetches the body with the page ID. Live-doc events (started/snapshotted) also exist. Screening text with an LLM is feasible.",
+      "source_url": "https://developer.atlassian.com/platform/forge/events-reference/confluence/"
+    },
+    {
+      "data": "Legal intake queue: request types, approvals, SLAs and knowledge base in a legal service project",
+      "product": "JSM",
+      "api_or_module": "JSM legal service management template; request types and request type templates (admins can create from template)",
+      "feasibility_note": "Available on the demo site. The app would create pre-filled requests (e.g. 'Privacy / DPIA screening', 'AI Act check') linked to the epic. The JSM REST endpoint for creating requests from Forge was not verified in this research.",
+      "source_url": "https://support.atlassian.com/jira-service-management-cloud/docs/the-benefits-of-using-request-type-templates/"
+    },
+    {
+      "data": "Conversational screening and explanations for PMs and counsel",
+      "product": "Rovo",
+      "api_or_module": "rovo:agent module with rovo:action actions; usable in the Rovo chat panel, the /ai editor toolbar in Confluence and Jira, and in Jira and Confluence automation rules (agent output available as smart values)",
+      "feasibility_note": "Good fit for the Rovo bonus: an automation rule on epic creation can call the agent and pass its verdict to later steps. rovo:skill and Rovo MCP are marked Preview.",
+      "source_url": "https://developer.atlassian.com/platform/forge/manifest-reference/modules/rovo-agent/"
+    },
+    {
+      "data": "LLM classification of epic and spec text against trigger criteria",
+      "product": "Rovo",
+      "api_or_module": "Forge LLMs API (Atlassian-hosted Claude models via @forge/llm)",
+      "feasibility_note": "Per search results the developer changelog announced general availability on 30 July 2026. Keeps confidential spec text inside Atlassian, which matters to legal buyers. Check model deprecation dates (Sonnet 4.5 removal noted for 30 Nov 2026).",
+      "source_url": "https://developer.atlassian.com/platform/forge/changelog/"
+    },
+    {
+      "data": "Cross-product relationships (who created which page and issue, linked work)",
+      "product": "Teamwork Graph",
+      "api_or_module": "Teamwork Graph API via @forge/api or requestTeamworkGraph() bridge; scopes read:graph:jira / read:graph:confluence",
+      "feasibility_note": "Corrected after checking Atlassian's pages (call-the-teamwork-graph-api, limitations-and-considerations) on 2026-11-28. The API is in Forge Preview and available to all users. Limits: only apps installed in Jira or Confluence; installing needs organisation-admin permission; Atlassian recommends Runs on Atlassian (no egress) and plans controls on egress; API may change with 1 month's notice. No development-environment-only restriction is stated. Original note: Early Access Program: apps must stay in the Forge development environment, installing requires org admin, and test data only is advised. Usable for a demo bonus but conflicts with Marketplace publication; keep it optional.",
+      "source_url": "https://developer.atlassian.com/platform/teamwork-graph/limitations-and-considerations/"
+    }
+  ],
+  "problem_statements": [
+    {
+      "statement": "Privacy counsel struggles to start DPIAs and AI Act checks before design is frozen because the signals (new personal data, profiling, children, biometrics, chatbots, generated content) are buried in Jira epics and Confluence PRDs owned by engineering; an app could screen each new or changed epic and its linked spec against Article 35 / EDPB criteria and AI Act Article 50 and Annex III triggers, then open a pre-filled, linked request in the legal JSM project at spec time, so counsel can start the review while changes are still cheap.",
+      "target_user": "Privacy counsel / DPO at a 200-5,000 person EU-facing software company",
+      "pain_moment": "An epic or PRD is created or materially edited, weeks before build; today counsel hears about it at demo or release time",
+      "context_used": "Jira epic fields, labels and changelog; linked Confluence PRD body; JSM legal project request types and SLAs; Rovo agent for explanation",
+      "idea_shape": "Surface",
+      "category_2026": "Business Teams",
+      "bonus_fit": [
+        "Rovo agent",
+        "Marketplace",
+        "MCP"
+      ],
+      "checks": {
+        "needs_atlassian_data": "yes: the trigger signal exists only in Jira epics and Confluence specs, and the output lands in JSM",
+        "one_specific_user": "yes: privacy counsel or DPO receiving the pre-filled request",
+        "demo_in_3_min": "yes: create epic 'Add AI assistant that uses support history' with a linked PRD, show flags and the auto-created JSM request with cited criteria",
+        "buildable_in_3_weeks": "yes: Forge triggers, Forge LLM or Rovo classification, JSM request creation and an issue panel; the rule set is small and configurable",
+        "different_from_existing": "yes: OneTrust and TerraTrue wait for someone to start an assessment; Marketplace AI inventories are manual; the JSM template has no product triggers"
+      },
+      "risks": "False positives cause alert fatigue for PMs; must be framed as screening, not a legal determination; quality depends on how much is written in specs; national DPIA lists differ and may be replaced by EU-wide lists under the GDPR Omnibus; generic Rovo prompts could approximate a basic version."
+    },
+    {
+      "statement": "Engineering and release managers cannot tell which items in an upcoming release still lack privacy or legal sign-off because review status lives in the legal JSM queue, not on the release; an app could show a legal-readiness panel on the Jira version and epic, warn when unreviewed flagged work is added to a fixVersion, and optionally block the release transition, so legal findings arrive before ship day instead of after.",
+      "target_user": "Engineering manager or release manager (with privacy counsel as the beneficiary)",
+      "pain_moment": "Work is added to a fixVersion or the release is about to be marked released",
+      "context_used": "Jira versions and fixVersions events, issue links to JSM legal requests, request status, Forge workflow validator",
+      "idea_shape": "Govern",
+      "category_2026": "Software Teams",
+      "bonus_fit": [
+        "Marketplace",
+        "Rovo agent"
+      ],
+      "checks": {
+        "needs_atlassian_data": "yes: release plans, links and request status are all Atlassian data",
+        "one_specific_user": "partly: release manager acts, counsel benefits, so two users",
+        "demo_in_3_min": "yes: add a flagged epic to a version and show the warning and blocked transition",
+        "buildable_in_3_weeks": "yes: version events, links, an issue/version panel and a validator",
+        "different_from_existing": "partly: generic Jira gating apps and automation rules can approximate this without the legal screening layer"
+      },
+      "risks": "On its own it depends on reviews already being linked (needs statement 1 to create them); release blocks can be seen as friction and disabled; overlaps with generic approval or checklist apps."
+    },
+    {
+      "statement": "The AI governance lead (often the privacy team) cannot keep an AI system inventory and Article 50 disclosure status current because AI features are planned in Jira and Confluence while registers like Model Inventory for Jira need manual entry; an app could propose inventory entries from epics and specs that mention AI capabilities, give a provisional AI Act classification (Article 50, possible Annex III area), add disclosure acceptance criteria to the epic, and keep a living Confluence register, so the lead can answer 'which shipped features use AI and how are users told?' in minutes.",
+      "target_user": "AI governance lead or privacy program manager",
+      "pain_moment": "Quarterly AI inventory refresh, a customer AI questionnaire, or a new AI epic created now that Article 50 duties have applied since 2 August 2026",
+      "context_used": "Jira epics and releases, Confluence specs, a Confluence register page, Rovo agent; optionally Teamwork Graph for related work",
+      "idea_shape": "Visualize",
+      "category_2026": "Business Teams",
+      "bonus_fit": [
+        "Rovo agent",
+        "Teamwork Graph",
+        "Marketplace"
+      ],
+      "checks": {
+        "needs_atlassian_data": "yes: the inventory is derived from planned and shipped work items and specs",
+        "one_specific_user": "yes: the AI governance lead",
+        "demo_in_3_min": "yes: show three seeded AI epics turning into a register with classification and disclosure status",
+        "buildable_in_3_weeks": "yes: same pipeline as statement 1 with a different rule set and an output page",
+        "different_from_existing": "partly: CloseIT's Model Inventory for Jira covers classification but relies on manual registration; detection from work items is new"
+      },
+      "risks": "Classification errors carry regulatory weight, so human confirmation is required; high-risk duties are not due until December 2027, which may lower urgency; Teamwork Graph is EAP and blocks Marketplace use if required."
+    },
+    {
+      "statement": "Privacy operations cannot keep the Article 30 record of processing current because changes to data categories, purposes and vendors are scattered across shipped Jira epics and Confluence specs; an app could draft RoPA update proposals in Confluence when flagged epics are released, so the privacy team reviews a short diff each release instead of rebuilding the record once a year.",
+      "target_user": "Privacy operations manager / DPO",
+      "pain_moment": "Version released, or annual RoPA refresh and audit preparation",
+      "context_used": "Released versions and their epics, linked specs, an existing RoPA table in Confluence",
+      "idea_shape": "Connect",
+      "category_2026": "Business Teams",
+      "bonus_fit": [
+        "Rovo agent",
+        "Marketplace"
+      ],
+      "checks": {
+        "needs_atlassian_data": "yes: changes are derived from release contents and specs",
+        "one_specific_user": "yes: privacy operations owner of the RoPA",
+        "demo_in_3_min": "partly: diffs are less visual and need a seeded RoPA page",
+        "buildable_in_3_weeks": "partly: parsing and updating an arbitrary RoPA table structure is fiddly",
+        "different_from_existing": "partly: OneTrust and code scanners maintain data maps outside Atlassian"
+      },
+      "risks": "Many companies keep the RoPA in OneTrust or spreadsheets rather than Confluence; spec text may not state data categories precisely; the GDPR Omnibus may narrow Article 30 for companies under 750 employees."
+    },
+    {
+      "statement": "Commercial counsel cannot see when a contractual commitment that depends on roadmap delivery (a feature or date promised to a customer) is at risk because commitments sit in contracts or the legal JSM queue while delivery dates move in Jira; an app could link commitment records to the epics that deliver them and alert counsel when the fixVersion or due date slips past the contractual date, so they can manage the customer before a breach.",
+      "target_user": "Commercial counsel / deal desk",
+      "pain_moment": "Epic due date or fixVersion changes after a contract with a delivery commitment is signed",
+      "context_used": "JSM legal requests or a commitments register, Jira epic due dates and fixVersions, version events",
+      "idea_shape": "Connect",
+      "category_2026": "Business Teams",
+      "bonus_fit": [
+        "Rovo agent",
+        "Marketplace"
+      ],
+      "checks": {
+        "needs_atlassian_data": "yes: delivery dates live in Jira",
+        "one_specific_user": "yes: commercial counsel",
+        "demo_in_3_min": "yes: move an epic's fixVersion and show the alert against the contract date",
+        "buildable_in_3_weeks": "yes: simple linking and date comparison",
+        "different_from_existing": "partly: CLM tools track obligations, but no found tool ties them to Jira delivery dates"
+      },
+      "risks": "No practitioner evidence for this pain was gathered in this research (assessment only); contracts usually live in a CLM, not Atlassian; overlaps with sales and customer-success tooling."
+    }
+  ],
+  "recommended_statement": "Assessment: Statement 1 (spec-time privacy and AI Act screening that opens a linked JSM legal request), with Statement 2's release-readiness panel as the closing scene of the demo. It has the strongest evidence: regulators (Irish DPC on Facebook Dating, ICO on Snap My AI) and the FTC's per-change review order all target the gap between when features are planned and when privacy hears about them, and GDPR Articles 25 and 35 time the duty before processing. It has a clear white space: external platforms (OneTrust, TerraTrue) need someone to start the assessment and Marketplace tools are manual registers or DLP. It uses only data on the free demo site (Jira, Confluence, JSM, Rovo), fits the 'build with context, ship with confidence' theme literally, earns the Rovo bonus and can be Marketplace-published using the Forge LLMs API without Teamwork Graph. It also differs from existing apps (workflow configuration audit, immutable audit trail) by acting before work is built rather than auditing afterwards. Main design rule: the app flags and routes with cited criteria; counsel decides.",
+  "open_questions": [
+    "How do privacy teams at Jira and Confluence companies hear about new features today (JSM form, Slack, launch calendar, PRD template checkbox), and what share of reviews start after build begins? Interview 5-8 privacy or product counsel (IAPP KnowledgeNet chapters, Atlassian Community, LinkedIn).",
+    "Would product managers accept automatic flags on epics and spec pages, and what false-positive rate is tolerable before they ignore them?",
+    "Do target companies already own OneTrust, TrustArc or TerraTrue? If so, should the app hand off to them (create the assessment by API) rather than host the review in JSM?",
+    "How accurate is LLM screening on real PRDs against the WP29 criteria and Article 50 triggers? Build a small labelled test set of spec snippets.",
+    "Exact status of the GDPR Digital Omnibus (procedure 2025/0360(COD)): will EU-wide EDPB DPIA lists replace national lists, and when? The rule set must be swappable.",
+    "Content of the Commission's Article 50 guidelines (20 July 2026) and the Article 50(2) transitional obligation from 2 December 2026, to word the AI transparency checks correctly.",
+    "Which JSM REST endpoint and permissions a Forge app needs to create customer requests in the legal project on behalf of a PM, and whether request-type fields can be pre-filled.",
+    "Whether Forge workflow validators can check linked JSM request status cheaply enough for a release gate, or whether a pre-release check is better.",
+    "Whether counsel is comfortable with spec text going to an LLM (Forge LLMs keep processing inside Atlassian), and what audit trail of screening decisions they need.",
+    "Is marketing or product claims review (e.g. 'privacy-first', 'AI-powered' claims in release notes) a common enough trigger to include? It was not researched in depth here.",
+    "TerraTrue's current Jira integration and status, and whether it already does automatic detection (evidence found dates from 2022)."
+  ]
+}

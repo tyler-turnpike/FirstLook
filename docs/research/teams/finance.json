@@ -1,0 +1,395 @@
+{
+  "team": "Finance & accounting (controllers, technical accounting, tax / R&D credit) in companies whose engineering teams use Jira",
+  "summary": "Finance teams at software companies must decide every month how much engineering labour to capitalise (US GAAP ASC 350-40 / 985-20, IFRS IAS 38) and once a year which wages qualify for R&D tax relief (US IRC s.41, UK R&D relief), but the facts they need (who worked on what, when a project was approved, when technical uncertainty was resolved) sit in engineering's Jira and are rebuilt by hand from worklogs, estimates and managers' memory. The rules are moving at the same time: FASB's ASU 2025-06 (Sept 2025) replaces the ASC 350-40 stage model with an authorised-and-funded, probable-to-complete threshold for annual periods beginning after 15 Dec 2027, the IASB is studying the same agile problem under IAS 38, and IRS Form 6765 Section G requires QREs by business component for tax years beginning after 2025. The Marketplace already has worklog-based CapEx apps (Tempo, 7pace, Yesan) and a close new Forge-style competitor, CapRadar, which adds R&D layouts, period locks, ASU 2025-06 phases and a Rovo agent. Assessment: the clearest remaining gap is companies whose engineers do not log time, where outside tools such as Jellyfish and Swarmia model effort allocation from activity data but no Atlassian-hosted app we found derives auditable allocation and capitalisation-start evidence from Jira changelogs and hierarchy.",
+  "who_feels_it": [
+    "Controllers and assistant controllers at US GAAP software and SaaS companies (public, PE- or VC-backed) who book the monthly capitalised-labour journal under ASC 350-40 or ASC 985-20",
+    "Technical accounting managers who must set and defend capitalisation policy and transition to ASU 2025-06 (annual periods beginning after 15 Dec 2027, early adoption permitted)",
+    "IFRS reporters (UK, EU, Australia and others) applying the six IAS 38 paragraph 57 criteria to agile development",
+    "US tax managers and outside R&D credit advisers preparing Form 6765, especially companies above the Section G exemption thresholds (QREs over $1.5M or average gross receipts over $50M)",
+    "UK finance directors and R&D tax advisers who must file HMRC's mandatory Additional Information Form with every R&D claim",
+    "Engineering managers and product owners who are asked each month or year to estimate, tag or confirm which work was capitalisable or R&D (secondary user)",
+    "External auditors and IRS/HMRC examiners who test these numbers (stakeholders, not buyers)",
+    "Assessment: most acute at companies with roughly 30 to 1,000 engineers where engineering is a large cost line, finance is small, and engineers do not keep timesheets"
+  ],
+  "pain_evidence": [
+    {
+      "claim": "The IASB's own January 2026 research for its Intangible Assets project reports that preparers and accountancy firms find IAS 38 hard to apply to agile software: the research/development boundary is blurred, practice is diverse (larger entities tend to expense everything, smaller ones capitalise as much as possible), and unit of account and maintenance-versus-enhancement splits are hard to judge.",
+      "source_url": "https://www.ifrs.org/content/dam/ifrs/meetings/2026/january/iasb/ap17c-potential-definition-agile-software-development.pdf",
+      "source_type": "standard",
+      "quote": "the boundary between the research phase and the development phase is becoming increasingly blurred in agile software development practices",
+      "strength": "strong"
+    },
+    {
+      "claim": "FASB issued ASU 2025-06 in September 2025 because the ASC 350-40 stage model was built around waterfall development and stakeholders reported unclear, inconsistent practice for agile methods; the update removes all project-stage references and replaces them with a new capitalisation threshold (accounting firm summary).",
+      "source_url": "https://www.rsmus.com/insights/financial-reporting/fasb-modernizes-accounting-internal-software-costs.html",
+      "source_type": "other",
+      "quote": "",
+      "strength": "strong"
+    },
+    {
+      "claim": "HMRC measured very high error and fraud in UK R&D relief claims for 2021-22 (17.6% overall; 25.8% of SME scheme expenditure) and made an Additional Information Form a mandatory part of every claim from August 2023, raising the evidence bar on claimants.",
+      "source_url": "https://www.gov.uk/government/publications/hmrcs-approach-to-research-and-development-tax-reliefs-2023-to-2024/approach-to-research-and-development-tax-reliefs-2023-to-2024",
+      "source_type": "regulator",
+      "quote": "of £7.6 billion claimed, the overall level of error and fraud was £1.3 billion (17.6%).",
+      "strength": "strong"
+    },
+    {
+      "claim": "IRS Form 6765 Section G becomes mandatory for tax years beginning after 2025: filers above the exemption thresholds must report QREs by business component (at least 80% of QREs or up to 50 components), splitting wages into research, direct supervision and direct support, and for software naming the category (internal-use or not).",
+      "source_url": "https://www.irs.gov/instructions/i6765",
+      "source_type": "regulator",
+      "quote": "Section G will be required for tax years beginning after 2025.",
+      "strength": "strong"
+    },
+    {
+      "claim": "A Jira customer moving to agile teams without timesheets asked how to tag CapEx work so accounting gets traceable capitalised hours per product; the answers were custom fields, Components, eazyBI or Tempo Accounts, and later commenters were still asking how others set it up.",
+      "source_url": "https://community.atlassian.com/t5/Jira-Software-questions/How-to-tack-CapEx-in-JIRA/qaq-p/825457",
+      "source_type": "forum",
+      "quote": "provide our accounting department with a traceable number of hours charged to capitalized tasks per product type",
+      "strength": "medium"
+    },
+    {
+      "claim": "In the same thread, practitioners report that the common Tempo Accounts approach breaks when one work item mixes CapEx and R&D (or capital and expense) activity, because only one account applies per issue.",
+      "source_url": "https://community.atlassian.com/t5/Jira-Software-questions/How-to-tack-CapEx-in-JIRA/qaq-p/825457",
+      "source_type": "forum",
+      "quote": "We have a couple of issues that could be R&D and CapEx—if I understand them correctly—but Tempo only allows one account per issue.",
+      "strength": "medium"
+    },
+    {
+      "claim": "A Jira Align user notes that marking an epic or feature as capitalisable does not tell finance which stories underneath qualify; the accepted answer says Align only computes capitalised spend at feature level and story-level capitalisation should be tracked in Jira.",
+      "source_url": "https://community.atlassian.com/forums/discussion/2276239/how-to-wire-together-jira-and-jira-align-for-capex",
+      "source_type": "forum",
+      "quote": "As we know, not all Stories within a capitalizable Epic and Feature qualify as CapEx.",
+      "strength": "medium"
+    },
+    {
+      "claim": "SEC staff comment letters (as compiled by Deloitte) ask registrants to describe their internal-use software development process and justify capitalisation outcomes, showing that the classification is scrutinised by regulators, not only auditors.",
+      "source_url": "https://dart.deloitte.com/USDART/home/publications/deloitte/additional-deloitte-guidance/roadmap-sec-comment-letter-considerations/chapter-6-industry-specific-topics/6-5-technology-media-telecommunications",
+      "source_type": "other",
+      "quote": "explain why there [were] no development costs capitalized during the periods presented",
+      "strength": "medium"
+    },
+    {
+      "claim": "A CPA writing on Section G argues software R&D credit claims now need project-level, person-level evidence captured as work happens, and that Jira tickets alone are weak evidence (author runs an R&D credit firm, so commercially interested).",
+      "source_url": "https://www.cpapracticeadvisor.com/2026/11/12/section-g-is-here-anyone-can-file-a-software-rd-tax-credit-claim-few-can-keep-it/193784/",
+      "source_type": "news",
+      "quote": "A ticket is a glorified notepad: anyone can type anything into it.",
+      "strength": "medium"
+    },
+    {
+      "claim": "A Marketplace vendor's community post describes R&D claim evidence scattered across Jira, payroll and managers' memory, and says native Jira has no period lock (users with Edit/Delete Own Worklogs can change past worklogs) and issue exports lose per-person, per-date worklog detail (vendor marketing).",
+      "source_url": "https://community.atlassian.com/forums/discussion/3317652/r-d-time-records-from-jira-for-tax-credit-claims",
+      "source_type": "vendor",
+      "quote": "the answers are spread across Jira, a payroll export and the memory of two engineering managers",
+      "strength": "weak"
+    }
+  ],
+  "frequency_and_cost": [
+    {
+      "point": "Capitalisation is a month-end close task: Marketplace vendors pitch 'close each month' with a locked period and adjustments in the next open month (vendor listing).",
+      "source_url": "https://marketplace.atlassian.com/apps/3800194861/capradar-software-capitalization-r-d-time-for-jira"
+    },
+    {
+      "point": "UK R&D relief error and fraud for 2021-22 was £1.3bn of £7.6bn claimed (17.6%); £1.2bn of it was in the SME scheme (25.8% of that scheme's expenditure) versus 4.6% in RDEC.",
+      "source_url": "https://www.gov.uk/government/publications/hmrcs-approach-to-research-and-development-tax-reliefs-2023-to-2024/approach-to-research-and-development-tax-reliefs-2023-to-2024"
+    },
+    {
+      "point": "Section G applies every tax year from tax years beginning after 2025: up to 50 business components or 80% of QREs, with wage columns split into research, direct supervision and direct support; exempt if controlled-group QREs are $1.5M or less and average gross receipts $50M or less on an original return, or if the qualified small business payroll election is made.",
+      "source_url": "https://www.irs.gov/instructions/i6765"
+    },
+    {
+      "point": "ASU 2025-06 is effective for annual periods beginning after 15 Dec 2027 (so 1 Jan 2028 for calendar-year companies; assessment), early adoption permitted, with prospective, modified or retrospective transition: a one-off policy and transition project on top of the monthly process.",
+      "source_url": "https://www.rsmus.com/insights/financial-reporting/fasb-modernizes-accounting-internal-software-costs.html"
+    },
+    {
+      "point": "Vendor case study: Priceline ran manual and automated capitalisation in parallel for three months and reported cutting the internal interview process used for auditor-facing work by more than 80% (vendor marketing).",
+      "source_url": "https://jellyfish.co/case-studies/priceline/"
+    },
+    {
+      "point": "R&D credit evidence has to survive long review windows: the article cites a three-year assessment period (six with a substantial omission) and 20-year credit carryforwards that can be adjusted in the year used.",
+      "source_url": "https://www.cpapracticeadvisor.com/2026/11/12/section-g-is-here-anyone-can-file-a-software-rd-tax-credit-claim-few-can-keep-it/193784/"
+    }
+  ],
+  "domain_rules": [
+    {
+      "rule": "ASU 2025-06 (ASC 350-40): capitalisation of internal-use software starts only when management has authorised and committed to funding the project AND it is probable the project will be completed and the software used as intended; all project-stage references are removed.",
+      "why_it_matters": "The evidence finance needs shifts from 'which stage was each story in' to 'when was the project authorised and funded, and when did completion become probable'; Jira approval transitions and epic history become the natural record (assessment).",
+      "source_url": "https://www.rsmus.com/insights/financial-reporting/fasb-modernizes-accounting-internal-software-costs.html"
+    },
+    {
+      "rule": "Under ASU 2025-06, 'significant development uncertainty' blocks the probable-to-complete threshold if the software has novel, unique or unproven functions whose uncertainty has not been resolved through coding and testing, or if significant performance requirements are not identified or are still being substantially revised.",
+      "why_it_matters": "Open spikes and churning requirements are visible in Jira work items and changelogs; a pitfall is capitalising while requirements are still being substantially rewritten (assessment).",
+      "source_url": "https://www.rsmus.com/insights/financial-reporting/fasb-modernizes-accounting-internal-software-costs.html"
+    },
+    {
+      "rule": "ASU 2025-06 does not change ASC 985-20 (software to be sold, leased or marketed); it supersedes ASC 350-50 by moving website development into ASC 350-40, and capitalised internal-use software follows Topic 360 disclosure requirements.",
+      "why_it_matters": "Companies with both internal-use and sold software keep two models; an app must tag which regime each epic or product falls under.",
+      "source_url": "https://www.rsmus.com/insights/financial-reporting/fasb-modernizes-accounting-internal-software-costs.html"
+    },
+    {
+      "rule": "ASC 985-20: costs of software to be sold are expensed until technological feasibility, established either by a detailed program design or by a working model; capitalisation ends when the product is available for general release.",
+      "why_it_matters": "In agile shops a working model often arrives close to release, so little may be capitalised; the release date (e.g. Jira version release) marks the end point (assessment).",
+      "source_url": "https://viewpoint.pwc.com/dt/us/en/pwc/accounting_guides/software/software/chapter2/22_establish_tech_feasib.html"
+    },
+    {
+      "rule": "IAS 38 paragraph 57: development costs are capitalised only if the entity can demonstrate all six criteria: technical feasibility, intention to complete and use or sell, ability to use or sell, probable future economic benefits, available resources, and reliable measurement of attributable expenditure.",
+      "why_it_matters": "Criterion (vi), reliable measurement of expenditure, is exactly the per-person, per-project cost data that lives in Jira; without it IFRS reporters cannot capitalise at all.",
+      "source_url": "https://www.ifrs.org/content/dam/ifrs/meetings/2026/january/iasb/ap17c-potential-definition-agile-software-development.pdf"
+    },
+    {
+      "rule": "IAS 38 paragraph 53: if research and development phases of a project cannot be distinguished, all expenditure is treated as research (expensed).",
+      "why_it_matters": "Weak records of when a project moved from exploration to development push IFRS reporters to expense everything.",
+      "source_url": "https://www.ifrs.org/content/dam/ifrs/meetings/2026/january/iasb/ap17c-potential-definition-agile-software-development.pdf"
+    },
+    {
+      "rule": "In agile development the unit of account (feature, sprint or program goal) is a significant judgement, and each unit moves through capitalisation phases independently.",
+      "why_it_matters": "Classification at epic level is often too coarse; mixed epics hold both capitalisable and non-capitalisable stories (see the Jira Align thread).",
+      "source_url": "https://dart.deloitte.com/USDART/home/publications/archive/deloitte-publications/accounting-spotlight/2020/agile-software-development"
+    },
+    {
+      "rule": "IRC s.41 qualified research must pass a four-part test (s.174A expenditure, technological information, new or improved business component, process of experimentation for substantially all activities), applied separately to each business component.",
+      "why_it_matters": "Jira epics or components are a natural proxy for business components, but the qualification judgement is per component and needs narrative, not just hours.",
+      "source_url": "https://www.irs.gov/instructions/i6765"
+    },
+    {
+      "rule": "New IRC s.174A (One Big Beautiful Bill Act) allows a current deduction for domestic research or experimental expenditures, including software development, for tax years beginning after 31 Dec 2024, with an election to capitalise and amortise over at least 60 months.",
+      "why_it_matters": "US tax treatment of software development cost again diverges from book capitalisation, so the same Jira-derived labour data feeds three different calculations (book capex, s.174A, s.41).",
+      "source_url": "https://www.irs.gov/irb/2025-38_IRB"
+    },
+    {
+      "rule": "UK: the Additional Information Form is a mandatory part of submitting an R&D claim (claims from August 2023); HMRC expects claimants to set out the steps taken to resolve each uncertainty from the start of the project and to identify qualifying costs from the company's records.",
+      "why_it_matters": "Project start and end, uncertainty and costs must all be traceable to records; Jira history can provide the timeline but not the narrative on its own (assessment).",
+      "source_url": "https://www.gov.uk/government/publications/help-to-see-if-your-work-qualifies-as-research-and-development-for-tax-purposes-gfc3/expectations-of-claimants-part-2"
+    }
+  ],
+  "existing_solutions": [
+    {
+      "name": "CapRadar: CapEx, OpEx & R&D Software Capitalization (Radrly)",
+      "where": "Atlassian Marketplace",
+      "what_it_does": "Runs on Atlassian. Classifies Jira worklogs as CapEx/OpEx/R&D by rules with reasoned overrides, approve-and-lock monthly periods with post-lock adjustments, signed snapshots, epic phases tied to the ASU 2025-06 funding date, IAS 38 support, amortisation, journal/ERP exports, R&D layouts (US s.41/s.174, UK, SR&ED, RDTI, WBSO, Poland), Rovo agent and MCP tools (Advanced). Listing showed 1 install, version 3.2.0 on 12 Nov 2026.",
+      "gap_or_overlap": "Near-total overlap with a worklog-based capitalisation or R&D-time app, including the Rovo angle. Starts from worklogs (or imported CSV percentages); we found no claim that it derives effort from changelog activity for teams that do not log time. Very new with almost no installs (vendor listing).",
+      "url": "https://marketplace.atlassian.com/apps/3800194861/capradar-software-capitalization-r-d-time-for-jira"
+    },
+    {
+      "name": "Tempo Timesheets + Financial Manager",
+      "where": "Atlassian Marketplace",
+      "what_it_does": "Worklog attributes or Tempo Accounts classify time as capitalisable or operational at the source with approvals; Financial Manager applies cost rates and produces a project-level capitalisation schedule traceable to worklogs (vendor claims).",
+      "gap_or_overlap": "Market leader for timesheet-based capex. Requires engineers to keep timesheets; practitioners report Accounts allow one account per issue. Heavy suite aimed at PMO and finance, not an evidence-of-judgement tool.",
+      "url": "https://marketplace.atlassian.com/apps/1221748/financial-manager-jira-project-cost-tracking-tempo"
+    },
+    {
+      "name": "7pace Timetracker for Jira",
+      "where": "Atlassian Marketplace",
+      "what_it_does": "Time tracking with custom fields to tag CapEx/OpEx on worklogs, reporting, and locking of past periods (vendor listing). Activity Timeline and Quantify list similar CapEx/OpEx or R&D tax-credit timesheet reports.",
+      "gap_or_overlap": "Overlaps on tagging and locking; depends on manual time entry; no capitalisation-policy or evidence logic beyond tags.",
+      "url": "https://marketplace.atlassian.com/apps/1235398/7pace-timetracker-for-jira-timesheets-time-tracking"
+    },
+    {
+      "name": "Yesan, Financial Portfolio",
+      "where": "Atlassian Marketplace",
+      "what_it_does": "Reads Jira worklogs, applies hourly rates, tracks budget versus actuals and splits capitalisable development (CapEx) from operational work (OpEx) for accounting and audit (vendor listing).",
+      "gap_or_overlap": "Overlaps on cost roll-up; worklog-dependent; budgeting focus rather than accounting-judgement evidence.",
+      "url": "https://marketplace.atlassian.com/apps/327388605/yesan-financial-portfolio"
+    },
+    {
+      "name": "SR&ED, Tax Credits and timesheets Automation (SABI)",
+      "where": "Atlassian Marketplace",
+      "what_it_does": "Generates timesheets from Kanban and Scrum boards and builds tax-credit projects and reports to support claims, aimed at Canadian SR&ED (vendor listing, 2023).",
+      "gap_or_overlap": "Shows the board-activity-to-timesheet idea exists for tax credits; Canada-focused; nothing found on US Section G or book capitalisation.",
+      "url": "https://marketplace.atlassian.com/apps/1225100/sr-ed-tax-credits-and-timesheets-automation"
+    },
+    {
+      "name": "RDTI Tracka",
+      "where": "Atlassian Marketplace",
+      "what_it_does": "Free app linking Jira epics and issues to R&D activities for the Australian R&D Tax Incentive (latest listed version from 2022).",
+      "gap_or_overlap": "Narrow jurisdiction and appears stale; confirms demand for epic-to-R&D-activity mapping.",
+      "url": "https://marketplace.atlassian.com/apps/1221637/rdti-tracka"
+    },
+    {
+      "name": "Jira Align capitalisation (Capitalized flag + financial status report)",
+      "where": "built into Atlassian",
+      "what_it_does": "Epics and features can be marked Capitalized; the financial status report shows CapEx budget, estimated and accepted spend and budget-versus-accepted variance; Tempo hours can feed a feature's Spend tab.",
+      "gap_or_overlap": "Enterprise-only portfolio tool; per the accepted community answer it computes capitalised spend at feature level, not story or worklog level, and points story-level capitalisation back to Jira.",
+      "url": "https://help.jiraalign.com/hc/en-us/articles/115004826328-Status-report-financial-view"
+    },
+    {
+      "name": "Jellyfish (cost capitalisation)",
+      "where": "outside Atlassian",
+      "what_it_does": "Engineering-management SaaS that allocates effort from Jira and Git activity without timesheets and produces capitalisable versus non-capitalisable R&D cost reports; case studies cite large savings (vendor marketing).",
+      "gap_or_overlap": "Closest model to a no-timesheet approach, but external SaaS, priced for larger orgs, needs Git data; a competitor (Tempo) argues its person-level figures are a modelled allocation rather than a time record, which some auditors question.",
+      "url": "https://www.jellyfish.co/solutions/cost-capitalization/"
+    },
+    {
+      "name": "Swarmia",
+      "where": "Atlassian Marketplace",
+      "what_it_does": "Engineering-effectiveness platform whose Marketplace listing advertises audit-ready software capitalisation reports (free listing; assessment: it connects Jira to Swarmia's own hosted platform).",
+      "gap_or_overlap": "Activity-based capitalisation outside Atlassian hosting; no R&D tax-credit or ASU 2025-06 evidence features found in what we saw.",
+      "url": "https://marketplace.atlassian.com/apps/1222205/swarmia"
+    },
+    {
+      "name": "Allstacks (R&D cost capitalisation)",
+      "where": "outside Atlassian",
+      "what_it_does": "Value-stream SaaS that markets automated capitalisation reporting from engineering tool data instead of timesheets (vendor marketing).",
+      "gap_or_overlap": "Same no-timesheet pitch as Jellyfish; external platform; not Forge-native.",
+      "url": "https://www.allstacks.com/software-cost-capitalization"
+    }
+  ],
+  "atlassian_data_available": [
+    {
+      "data": "Worklogs with author, start date and time spent, synced incrementally (IDs updated or deleted since a timestamp, then bulk fetch by ID)",
+      "product": "Jira",
+      "api_or_module": "GET /rest/api/3/worklog/updated, GET /rest/api/3/worklog/deleted, POST /rest/api/3/worklog/list, GET /rest/api/3/issue/{issueIdOrKey}/worklog; GET /rest/api/3/configuration/timetracking to detect the active time-tracking provider",
+      "feasibility_note": "Paged at 1,000 items; worklogs are only returned where the caller has visibility; many teams log no time at all. A vendor post says Tempo-managed worklogs mirrored into Jira do not identify the person (unverified).",
+      "source_url": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json"
+    },
+    {
+      "data": "Real-time worklog created, updated and deleted events (to keep a month's allocation current and detect edits after a period is locked)",
+      "product": "Jira",
+      "api_or_module": "Forge trigger events avi:jira:created:worklog, avi:jira:updated:worklog, avi:jira:deleted:worklog",
+      "feasibility_note": "Scope read:jira-work; cascading delete events are not emitted, so deleting an issue will not fire per-worklog deletes and needs a periodic reconcile.",
+      "source_url": "https://developer.atlassian.com/platform/forge/events-reference/jira/"
+    },
+    {
+      "data": "Per-worklog classification (CapEx/OpEx/R&D, policy rule applied, who confirmed) stored on the worklog itself",
+      "product": "Jira",
+      "api_or_module": "PUT /rest/api/3/issue/{issueIdOrKey}/worklog/{worklogId}/properties/{propertyKey}",
+      "feasibility_note": "Values are JSON up to 32,768 characters; allows classification at hour level, avoiding the one-account-per-issue limit practitioners complain about.",
+      "source_url": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json"
+    },
+    {
+      "data": "Issue changelogs: assignee and status intervals (to derive effort allocation where no time is logged), approval transitions (authorisation date), description edits (requirements churn), fix version and component changes",
+      "product": "Jira",
+      "api_or_module": "GET /rest/api/3/issue/{issueIdOrKey}/changelog; POST /rest/api/3/changelog/bulkfetch (bulk changelogs for many issues filtered by field)",
+      "feasibility_note": "Core input for a no-timesheet allocation model; changelog cannot be backdated, so demo history must be created in advance or simulated (assessment).",
+      "source_url": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json"
+    },
+    {
+      "data": "Issue updated events with changelog for live tracking of status, description, fixVersions and components changes",
+      "product": "Jira",
+      "api_or_module": "Forge trigger avi:jira:updated:issue",
+      "feasibility_note": "fromString/toString are only populated for some fields (status, resolution, priority, description, issuetype, versions, fixVersions, components, duedate, timeoriginalestimate, IssueParentAssociation, project); custom fields over 25 KB are omitted and must be read via REST.",
+      "source_url": "https://developer.atlassian.com/platform/forge/events-reference/jira/"
+    },
+    {
+      "data": "Versions and release events (release date as end of capitalisation / start of amortisation)",
+      "product": "Jira",
+      "api_or_module": "GET /rest/api/3/project/{projectIdOrKey}/version; GET /rest/api/3/version/{id}; Forge trigger avi:jira:released:version",
+      "feasibility_note": "Easy to read; mapping a release to 'ready for intended use' or 'general release' is an accounting judgement the app should only suggest (assessment).",
+      "source_url": "https://developer.atlassian.com/platform/forge/events-reference/jira/"
+    },
+    {
+      "data": "Components and epics as candidate units of account / business components; JQL to pull epic children",
+      "product": "Jira",
+      "api_or_module": "GET /rest/api/3/project/{projectIdOrKey}/component; GET or POST /rest/api/3/search/jql",
+      "feasibility_note": "JQL search results may lag recent updates (read-after-write needs reconcile); team conventions for epics and components vary widely (assessment).",
+      "source_url": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json"
+    },
+    {
+      "data": "Rovo agent that answers controller or auditor questions (e.g. why was this epic capitalised from this date, which work items support it) and drafts R&D narratives for human review",
+      "product": "Rovo",
+      "api_or_module": "Forge rovo:agent module with action modules (Forge functions); actions can also be exposed to Automation",
+      "feasibility_note": "Agent name max 30 characters; action module handles up to 5 MB of data; narratives must be labelled drafts because tax narratives need human sign-off.",
+      "source_url": "https://developer.atlassian.com/platform/forge/manifest-reference/modules/rovo-agent/"
+    },
+    {
+      "data": "Cross-product graph of who worked on what (users, work items, links)",
+      "product": "Teamwork Graph",
+      "api_or_module": "Teamwork Graph API (GraphQL with curated or persisted Cypher queries) with read:graph scopes",
+      "feasibility_note": "Corrected: Atlassian's page (last updated Feb 11, 2026) says the API is in Forge's Preview phase and available to all users. New apps must use curated or persisted Cypher queries, because raw Cypher is unavailable. Schemas may still change before GA.",
+      "source_url": "https://developer.atlassian.com/platform/teamwork-graph/call-the-teamwork-graph-api/"
+    }
+  ],
+  "problem_statements": [
+    {
+      "statement": "A controller at a software company whose engineers do not keep timesheets struggles to produce the monthly capitalised-labour schedule because who worked on which epic, and for how long, is scattered across Jira assignee and status changelogs, sprint boards and engineering managers' memory; an app could derive a person-by-epic effort allocation from Jira's changelog and hierarchy and bring it, with each epic's capitalisation status, to a Jira finance page at month-end close so engineering managers confirm or adjust it in one pass and the controller locks it as an auditable schedule with its method stated.",
+      "target_user": "Controller or assistant controller (US GAAP or IFRS) at a 30 to 1,000-engineer software company with no engineering timesheets",
+      "pain_moment": "Month-end close, when the capitalised-labour journal is booked; and at year-end audit when auditors test the allocation",
+      "context_used": "Epics and parent hierarchy, issue changelogs (assignee and In Progress intervals), sprints, fix-version release dates, components; manager confirmations and lock state kept by the app; worklogs used where present",
+      "idea_shape": "Automate",
+      "category_2026": "Business Teams",
+      "bonus_fit": [
+        "Rovo agent",
+        "MCP",
+        "Marketplace"
+      ],
+      "checks": {
+        "needs_atlassian_data": "yes: the allocation is computed entirely from Jira changelog, hierarchy and release data",
+        "one_specific_user": "yes: the controller doing the monthly capitalisation close",
+        "demo_in_3_min": "yes: epics with history, allocation, EM confirms, controller locks, journal CSV, Rovo explains one number",
+        "buildable_in_3_weeks": "partly: allocation heuristic, confirm and lock are simple, but realistic changelog history must be generated on the demo site in advance",
+        "different_from_existing": "partly: Marketplace capex apps found (CapRadar, Tempo, 7pace, Yesan) start from worklogs; Jellyfish, Swarmia and Allstacks model allocation from activity but run outside Atlassian"
+      },
+      "risks": "Auditors may not accept a modelled allocation (Tempo makes this critique of Jellyfish); Jira-only signals are weaker than Git data, and Bitbucket is not on the demo site; CapRadar could add a similar mode; salary and cost-rate data is sensitive; the heuristic needs a clear, editable methodology."
+    },
+    {
+      "statement": "A technical accounting manager preparing for ASU 2025-06 struggles to show when each internal-use software project crossed the new capitalisation threshold (authorised and funded, probable to complete, no significant development uncertainty) because funding approvals, open spikes and still-changing requirements are scattered across initiative and epic approval transitions, work-item changelogs and planning pages; an app could compile a per-epic evidence timeline (approval date, last substantial requirements change, open research spikes, release date) on the epic and in a finance view at project approval and quarter-end so they can set and defend the capitalisation start date.",
+      "target_user": "Technical accounting manager or controller at a US GAAP company with significant internal-use software (SaaS platforms, internal systems)",
+      "pain_moment": "Transition planning for ASU 2025-06 (annual periods beginning after 15 Dec 2027, early adoption allowed), each new project funding decision, and audit walkthroughs",
+      "context_used": "Initiative and epic status transitions and approvers (changelog), frequency and size of description or acceptance-criteria edits, spike or research work items, fix-version releases, linked decision pages",
+      "idea_shape": "Decide",
+      "category_2026": "Business Teams",
+      "bonus_fit": [
+        "Rovo agent",
+        "Marketplace"
+      ],
+      "checks": {
+        "needs_atlassian_data": "yes: approval dates, requirement churn and spikes exist only in Jira history",
+        "one_specific_user": "yes: technical accounting manager owning capitalisation policy",
+        "demo_in_3_min": "yes: open an epic, see the evidence timeline and suggested start date, export a memo",
+        "buildable_in_3_weeks": "partly: timeline is straightforward, but a defensible 'requirements still substantially revised' signal needs careful design",
+        "different_from_existing": "partly: CapRadar lists epic phases tied to the ASU 2025-06 funding date; we found no app surfacing development-uncertainty signals from changelogs"
+      },
+      "risks": "The judgement is the accountant's, so the app must suggest, not decide; the standard is not mandatory until 2028, which may make judges see the pain as future; early adopters are a small group; overlaps with CapRadar's ASU 2025-06 phases."
+    },
+    {
+      "statement": "A US tax manager or outside R&D credit adviser preparing Form 6765 for the first mandatory Section G year struggles to report qualified wages by business component, split into research, direct supervision and direct support, because which people worked on which product or feature, and in what role, is scattered across Jira epics, components, assignees, worklogs and a payroll export; an app could map Jira work to business components and build a draft Section G table with linked work items inside Jira at year-end so they can review it with engineering leads and hand it to the return preparer.",
+      "target_user": "US tax manager or R&D credit adviser at a software company above the Section G thresholds",
+      "pain_moment": "Annual credit study and return preparation for tax years beginning after 2025 (first mandatory Section G returns), and later IRS examination",
+      "context_used": "Epics or components as business components, worklogs or changelog-derived effort per person, team membership and roles for the supervision split, work-item descriptions for qualification narratives",
+      "idea_shape": "Surface",
+      "category_2026": "Business Teams",
+      "bonus_fit": [
+        "Rovo agent",
+        "Marketplace"
+      ],
+      "checks": {
+        "needs_atlassian_data": "yes: component mapping and per-person effort come from Jira",
+        "one_specific_user": "yes: the tax manager or adviser preparing Form 6765",
+        "demo_in_3_min": "yes: pick components, see QRE table by wage type with drill-down to work items, Rovo drafts a component description",
+        "buildable_in_3_weeks": "partly: table and mapping are simple; wage import and role split need assumptions",
+        "different_from_existing": "partly: CapRadar advertises a US s.41 qualified-wage summary and Quantify lists R&D tax reports; none we saw describe the Section G columns"
+      },
+      "risks": "Annual rather than monthly use; tax-advice liability; the four-part test is qualitative and practitioners call tickets weak evidence; small companies are exempt; payroll data handling."
+    },
+    {
+      "statement": "An engineering manager asked by finance each month which work was capitalisable struggles to classify it consistently because the capitalisation policy sits in a finance document while the work sits in mixed Jira epics, stories and worklogs; an app could apply finance's policy as rules in the Jira work item view at creation and transition time, suggest a CapEx, OpEx or R&D tag with the reason, and record who confirmed it, so finance gets classified data without the monthly chase.",
+      "target_user": "Engineering manager or product owner (with the controller as the beneficiary)",
+      "pain_moment": "Story creation and sprint planning; the monthly finance request for classifications",
+      "context_used": "Issue type, parent epic, labels, components, issue and worklog properties, changelog of classification decisions, finance policy rules held by the app",
+      "idea_shape": "Govern",
+      "category_2026": "Software Teams",
+      "bonus_fit": [
+        "Rovo agent",
+        "Marketplace"
+      ],
+      "checks": {
+        "needs_atlassian_data": "yes: classification lives on Jira work items and worklogs",
+        "one_specific_user": "yes: engineering manager",
+        "demo_in_3_min": "yes: create a story, see suggested tag and reason, confirm, see finance roll-up",
+        "buildable_in_3_weeks": "yes: rules engine plus issue panel and properties",
+        "different_from_existing": "no: CapRadar rules with reasoned overrides, Tempo worklog attributes and plain custom fields already cover this"
+      },
+      "risks": "Crowded space; annotation fatigue for engineers; impact hard to show in a demo; easily seen as a custom-field setup."
+    }
+  ],
+  "recommended_statement": "Assessment: statement 1 (no-timesheet capitalisation allocation for the controller), with statement 2's ASU 2025-06 evidence timeline as a feature. It targets the clearest gap we found: every capitalisation app we found on the Marketplace (CapRadar, Tempo, 7pace, Yesan, Activity Timeline) starts from worklogs, while a real Jira customer asked for capex tracking precisely because they were dropping timesheets, and the tools that model allocation from activity (Jellyfish, Swarmia, Allstacks) run outside Atlassian. It uses context only Jira holds (changelogs, hierarchy, releases), fits the theme, hits a monthly pain moment, and has a credible why-now (ASU 2025-06, the IASB agile research, Section G). Main risks to address in the pitch: auditor acceptance of modelled allocations (answer with EM confirmation, period lock, and a stated, editable method) and CapRadar, a close and very new competitor.",
+  "open_questions": [
+    "Will auditors accept a Jira-changelog-derived allocation, confirmed monthly by engineering managers, as support for capitalised labour, and what controls (sign-off, lock, method memo) would they require?",
+    "What share of Jira-using engineering organisations log no time at all versus partial worklogs? This sizes the no-timesheet gap.",
+    "How do controllers plan to evidence 'significant development uncertainty' and the funding date under ASU 2025-06, and how many intend to adopt early?",
+    "Does CapRadar (or Tempo) already derive effort from changelogs or cover Section G columns, and how much traction does CapRadar have beyond its listed installs?",
+    "Where do finance teams keep cost rates and salaries, and will they accept loading them into a Forge app's storage?",
+    "For IFRS reporters, will the IASB Intangible Assets project change IAS 38 recognition for agile software, and on what timeline?",
+    "Can we create realistic multi-month changelog history on the free demo site, given changelog entries cannot be backdated?",
+    "Would R&D advisers (US and UK) use AI-drafted, human-reviewed narratives built from Jira work items, given IRS and HMRC scrutiny?"
+  ]
+}

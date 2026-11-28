@@ -1,0 +1,370 @@
+{
+  "team": "Internal audit & IT compliance (SOX ITGC, SOC 2, ISO 27001) in companies whose engineering and IT teams run on Jira/JSM and keep policies in Confluence",
+  "summary": "Auditors test change management by taking every production change in the period, sampling it, and tracing each sample from request to approval, testing and deploy. In Atlassian shops that evidence is spread across the Jira changelog, JSM approvals, deployment links and a Confluence policy page, so compliance teams still put it together by hand from screenshots and CSV exports. That takes days, and exceptions such as self-approval, approval after deploy, undocumented emergency changes and unlinked deploys turn up only when the auditor finds them. Assessment: the gap is a tool that tests what actually happened over the whole audit period, measured against the company's own Confluence policy. Existing Marketplace apps cover other ground: workflow configuration (Compliant Workflows for Jira) and log integrity (Immutable Ledger for Jira).",
+  "who_feels_it": [
+    "IT audit / ITGC managers in internal audit at US-listed companies subject to SOX 404, especially recently listed or pre-IPO tech companies building their first ITGC programme (assessment)",
+    "GRC / compliance managers at B2B SaaS companies (roughly 100-2,000 staff) that hold a SOC 2 Type II report and/or ISO 27001 certification and must evidence a 6-12 month observation period",
+    "Change managers / ITSM process owners who run JSM change management and answer auditors' 'provided by client' (PBC) sample requests",
+    "Jira admins and engineering managers pulled in to produce screenshots, CSV exports and issue histories for each sampled change",
+    "Security / vulnerability management leads who own remediation SLAs and must document risk acceptance for SLA misses",
+    "ICT risk teams at EU financial entities preparing DORA evidence alongside ISO 27001/SOC 2 (named by a practitioner on Atlassian Community)"
+  ],
+  "pain_evidence": [
+    {
+      "claim": "Practitioners answering auditor change-management requests (e.g. 'full history for these 20 changes') put together Jira history, transitions and approvals by hand. The asker says it takes days and is error-prone, and asks whether any app produces an auditor-ready evidence pack per release or per sample.",
+      "source_url": "https://community.atlassian.com/forums/Jira-questions/How-do-you-prepare-change-management-evidence-from-Jira-for/qaq-p/3268057",
+      "source_type": "forum",
+      "quote": "we end up manually collecting screenshots and CSV exports from Jira — ticket history, status transitions, approvals, who did what and when.",
+      "strength": "strong"
+    },
+    {
+      "claim": "PCAOB inspectors found audit firms that did not adequately test change-management ITGCs: they did not check whether changes to a finance system were tested before production, or whether the population of system changes they sampled from was complete. Auditors under that pressure push companies for complete, traceable change populations. Context: the observations come from the PCAOB target team's crypto-related inspections.",
+      "source_url": "https://assets.pcaobus.org/pcaob-dev/docs/default-source/documents/target-team-2023-inspections-spotlight.pdf",
+      "source_type": "regulator",
+      "quote": "did not evaluate whether changes to the public company’s accounting or finance system were tested prior to being implemented into production.",
+      "strength": "strong"
+    },
+    {
+      "claim": "A SOC 2 audit firm (Linford & Co, Nov 2026) reports finding sampled changes that were developed, approved and deployed by the same person, and calls this an immediate Type II exception. It also warns that the emergency label can turn into unmonitored changes, and that 'tested fine locally' is not acceptable testing evidence.",
+      "source_url": "https://linfordco.com/blog/change-management-risks/",
+      "source_type": "other",
+      "quote": "developed, approved and deployed by the same person",
+      "strength": "strong"
+    },
+    {
+      "claim": "ISACA Journal (2023, by a CISA): a ticket-system population may not reflect what was actually deployed, and approvals given in chat are hard to retrieve because chat logs may be deleted after 60-90 days. The author recommends keeping approvals in the change ticket as the single source of evidence.",
+      "source_url": "https://www.isaca.org/resources/isaca-journal/issues/2023/volume-4/a-candid-look-at-the-shifting-landscape-of-change-management-for-audit",
+      "source_type": "other",
+      "quote": "The practice of solely relying on the population collected from the ticketing system",
+      "strength": "strong"
+    },
+    {
+      "claim": "PCAOB staff (2022 inspection preview, via Protiviti) flagged audit teams that did not test the accuracy and completeness of company-produced information used as the population for user-access and change-management testing. Any app-generated change list therefore becomes evidence the auditor must validate.",
+      "source_url": "https://www.protiviti.com/sites/default/files/2023-07/pcaob-flash-report-preview-2022-inspections-preview-observations-072623-protiviti.pdf",
+      "source_type": "regulator",
+      "quote": "",
+      "strength": "medium"
+    },
+    {
+      "claim": "Even experienced Jira users have no one-click audit package. They combine several reports (e.g. Time in Status) per audit, and vendors answering the thread offer history exporters rather than control tests.",
+      "source_url": "https://community.atlassian.com/forums/Jira-questions/How-do-you-prepare-change-management-evidence-from-Jira-for/qaq-p/3268057",
+      "source_type": "forum",
+      "quote": "We don't have a single button that generates an \"audit package,\" unfortunately.",
+      "strength": "medium"
+    },
+    {
+      "claim": "Compliance-automation vendor content ranks change management as the second most common source of SOC 2 exceptions, after access control. It lists missed quarterly access reviews and vulnerabilities fixed outside the stated SLA as further common exceptions. Vendor marketing.",
+      "source_url": "https://bastion.tech/blog/most-common-soc2-audit-exceptions",
+      "source_type": "vendor",
+      "quote": "Auditors expect to see evidence that every production deployment was reviewed and approved before release.",
+      "strength": "medium"
+    },
+    {
+      "claim": "Self-approval is a recurring admin question in JSM. Several Atlassian Community threads ask how to stop requesters approving their own requests. Cloud has an 'Exclude approvers from' option on the approval step, but Data Center does not, and feature requests remain open. Prevention is configured per workflow, and nothing native reports past self-approvals across a period.",
+      "source_url": "https://community.atlassian.com/forums/Jira-Service-Management/How-to-prevent-a-reporter-from-being-able-to-approve-their-own/qaq-p/2949207",
+      "source_type": "forum",
+      "quote": "How to prevent a reporter from being able to approve their own issue?",
+      "strength": "medium"
+    },
+    {
+      "claim": "The leading compliance-automation platforms read only shallow Jira data. Vanta's Jira integration pulls title, assignee, status category, priority, labels and dates; it does not collect comments, and its guide describes no change-approval or changelog tests. It tests security-issue SLAs, incident tasks and offboarding tickets instead. So approver identity and timing, and approver-versus-implementer checks, fall outside these tools' Jira tests.",
+      "source_url": "https://help.vanta.com/en/articles/14441707-jira-integration-guide",
+      "source_type": "vendor",
+      "quote": "",
+      "strength": "medium"
+    }
+  ],
+  "frequency_and_cost": [
+    {
+      "point": "One practitioner reports that answering a single auditor sample request (about 20 changes) from Jira 'takes days' of manual screenshots and CSV exports.",
+      "source_url": "https://community.atlassian.com/forums/Jira-questions/How-do-you-prepare-change-management-evidence-from-Jira-for/qaq-p/3268057"
+    },
+    {
+      "point": "SOC 2 Type II observation periods typically run 6 to 12 months, so change, access and SLA evidence must cover the whole period, not a point in time (vendor content).",
+      "source_url": "https://bastion.tech/blog/most-common-soc2-audit-exceptions"
+    },
+    {
+      "point": "For Type 2 testing, the auditor selects a sample of changes made during the audit period and traces each one from initial request to final deployment, so the work recurs every audit cycle (secondary source, seen in search results).",
+      "source_url": "https://soc2auditors.org/insights/soc-2-change-management-controls/"
+    },
+    {
+      "point": "Chat-based approvals may be unrecoverable after 60-90 days because of log deletion, which is shorter than a 12-month audit period (ISACA Journal).",
+      "source_url": "https://www.isaca.org/resources/isaca-journal/issues/2023/volume-4/a-candid-look-at-the-shifting-landscape-of-change-management-for-audit"
+    },
+    {
+      "point": "Protiviti's 2023 SOX research found SOX costs per location trending down while overall programme hours continue to climb, and 63% of SOX programmes use an audit management/GRC platform (seen in search results).",
+      "source_url": "https://blog.protiviti.com/2023/09/12/new-protiviti-sox-compliance-research-tech-adoption-and-cost-focus-amid-business-changes-cyber-and-esg-mandates"
+    },
+    {
+      "point": "Vendor content attributes roughly 68% of qualified SOC 2 opinions to CC6 (logical access) weaknesses, citing Schneider Downs and CountSure. This is a secondary figure, not verified at the original source.",
+      "source_url": "https://bastion.tech/blog/most-common-soc2-audit-exceptions"
+    }
+  ],
+  "domain_rules": [
+    {
+      "rule": "SOX ITGC change management: auditors test that changes to in-scope (financial-reporting) systems were authorised, tested before production, and approved, and they test the completeness of the change population they sample from.",
+      "why_it_matters": "An app must start from a complete population (ideally actual production deployments, not only tickets) and show how that population was derived. Otherwise its output is untested 'information produced by the entity'.",
+      "source_url": "https://assets.pcaobus.org/pcaob-dev/docs/default-source/documents/target-team-2023-inspections-spotlight.pdf"
+    },
+    {
+      "rule": "Segregation of duties: if developers hold production access or can approve their own changes, change management cannot be relied on, however well the tickets are documented.",
+      "why_it_matters": "Requester = approver = implementer = deployer is the most checkable exception in Jira data (reporter, assignee, approver, transition author, deploy author), and audit firms call it an immediate exception.",
+      "source_url": "https://www.bdemerson.com/article/itgc"
+    },
+    {
+      "rule": "SOC 2 CC8.1 (change management) is evaluated against points of focus. These include a process for emergency changes, and the 2022 revision added managing patch changes. Points of focus are guidance, and entities need not address every one.",
+      "why_it_matters": "Rules must be configurable per company. The app should test what the company's own policy commits to (e.g. retro-approval of emergency changes within N hours), not a fixed checklist.",
+      "source_url": "https://www.bdo.com/getattachment/fcc09a3d-9a49-4aff-a6dd-e5e60a1f1b56/Navigating-Changes-to-the-SOC2-Jan17WebinarFINAL.pdf?lang=en-US"
+    },
+    {
+      "rule": "The AICPA has proposed updated Trust Services Criteria that restructure the common criteria. They would apply to examinations beginning on or after 31 Dec 2027, with early adoption permitted. Still a proposal as of Nov 2026.",
+      "why_it_matters": "Control mappings should be data-driven rather than hard-coded to 'CC8.1', because criterion numbering may change within the app's lifetime.",
+      "source_url": "https://uhy-us.com/insights/news/2026/november/aicpa-proposes-updated-soc-2-trust-services-criteria-introduces-new-ai-assurance-offering"
+    },
+    {
+      "rule": "ISO 27001:2022 Annex A 8.32 requires that changes to information processing facilities and information systems be subject to change management procedures. It replaced 2013 controls 12.1.2, 14.2.2, 14.2.3 and 14.2.4 and is less prescriptive than its predecessor.",
+      "why_it_matters": "ISO auditors test against the organisation's own documented procedure, typically a Confluence page. Checking practice against that procedure is exactly a policy-to-Jira comparison.",
+      "source_url": "https://www.isms.online/iso-27001/annex-a-2022/8-32-change-management-2022/"
+    },
+    {
+      "rule": "Emergency changes may skip normal pre-approval but must be documented and reviewed after implementation. An emergency change without documentation is an exception.",
+      "why_it_matters": "This is a time-window test (flagged emergency, then retro-approval within the policy window), computable from changelog timestamps and JSM approval completion dates.",
+      "source_url": "https://linfordco.com/blog/change-management-risks/"
+    },
+    {
+      "rule": "A vulnerability not remediated within the stated SLA is generally an exception unless it carries formal risk acceptance with business justification and compensating controls.",
+      "why_it_matters": "The SLA itself comes from the company's policy, and the evidence is SLA cycle data plus a linked risk-acceptance record. Both can live in JSM/Jira and Confluence.",
+      "source_url": "https://bastion.tech/learn/soc2/common-exceptions/"
+    },
+    {
+      "rule": "Approvals should be recorded in the change ticket rather than in chat, and point-in-time user lists can miss temporary access granted and removed within the period.",
+      "why_it_matters": "This supports building on Jira/JSM history (changelog, approvals) as the system of record, and testing access over the period rather than from a single snapshot.",
+      "source_url": "https://www.isaca.org/resources/isaca-journal/issues/2023/volume-4/a-candid-look-at-the-shifting-landscape-of-change-management-for-audit"
+    }
+  ],
+  "existing_solutions": [
+    {
+      "name": "Jira Service Management change management and approvals (native)",
+      "where": "built into Atlassian",
+      "what_it_does": "ITSM change workflow with configurable approval steps (users or groups), an 'Exclude approvers from' option on Cloud, CI/CD-created change requests with automatic risk assessment, and deployment gating.",
+      "gap_or_overlap": "Prevents problems going forward when configured correctly. It does not test a past period's population, does not reconcile deploys that bypassed it, does not compare practice with the written policy, and produces no auditor-ready sample pack. Approvals are not enforced by default in the template.",
+      "url": "https://support.atlassian.com/jira-service-management-cloud/docs/enforce-an-approval-step-for-change-reviews/"
+    },
+    {
+      "name": "History and time-in-status reporters (SaaSJet Issue History for Jira, Status Time Reports / Time in Status, Simitech Issue Insights)",
+      "where": "Atlassian Marketplace",
+      "what_it_does": "Export full issue history (transitions with timestamps, before/after field values, who changed what, deleted items) and time-in-status timelines to CSV/Excel. Recommended in the community thread on audit evidence.",
+      "gap_or_overlap": "Raw data, not control tests. The user still has to decide what counts as an exception (self-approval, approval after deploy, missed SLA) and assemble per-sample evidence. A new entry would consume the same changelog but add control logic and policy context.",
+      "url": "https://community.atlassian.com/forums/Jira-questions/How-do-you-prepare-change-management-evidence-from-Jira-for/qaq-p/3268057"
+    },
+    {
+      "name": "Approval and sign-off apps (Business Sign-off & Approval for Jira by Cahaba Forge; Approval Flow: Required Sign-Offs; Quorum Approvals)",
+      "where": "Atlassian Marketplace",
+      "what_it_does": "Add approvals to Jira issues, phase gates that block transitions until sign-off, re-review when work changes, timestamped approval events and CSV export for SOC 2/SOX/ITGC. Some add separation-of-duties checks on approvers (vendor listings).",
+      "gap_or_overlap": "Preventive and limited to approvals made inside the app. Business Sign-off says historical reporting 'belongs in Jira filters' and showed 6 installs. These apps do not test existing JSM approvals or deploys over an audit period.",
+      "url": "https://marketplace.atlassian.com/apps/1071447603/business-sign-off-approval-for-jira"
+    },
+    {
+      "name": "Change Decision Evidence for Jira Service Management (Bounded Signal Technologies)",
+      "where": "Atlassian Marketplace",
+      "what_it_does": "Read-only app (v2.0.0, Aug 2026) that compares selected request fields with their values at the latest final JSM approval and flags changes made after approval. It returns 'Cannot determine' when history is unclear.",
+      "gap_or_overlap": "Direct overlap on one exception type (edits after approval). It covers no self-approval, emergency-change, deploy-reconciliation, SLA or policy checks, and has no reviews yet. Shows that the space is starting to fill.",
+      "url": "https://marketplace.atlassian.com/apps/3043476428/change-decision-evidence-for-jira-service-management"
+    },
+    {
+      "name": "Auditforge (Atlasweave)",
+      "where": "Atlassian Marketplace",
+      "what_it_does": "Forge app (v3.1.0, Jun 2026). The user picks an ISO 27001:2022 Annex A control and selects supporting Jira tickets, and Claude (bring-your-own Anthropic key) writes an audit narrative with citations and gaps. Keeps an append-only log of generations and approvals.",
+      "gap_or_overlap": "Overlaps on 'AI writes the evidence narrative'. However, tickets are hand-picked rather than population-tested, SOC 2/DORA are only on the roadmap, and SOX is not mentioned. It showed 1 install.",
+      "url": "https://marketplace.atlassian.com/apps/2127001506/auditforge"
+    },
+    {
+      "name": "Analytics Platform for Jira / Audit Trail & Compliance Analytics (MetaFrazo)",
+      "where": "Atlassian Marketplace",
+      "what_it_does": "Reconstructs the workflow teams actually follow from issue history, and its 'Audit Compass' plots governance signals over time, including missing approval signals, workflow manipulation and permission/config drift. Also scores governance risk per issue.",
+      "gap_or_overlap": "Closest analytics overlap (missing-approval signals from history). It maps to no framework or policy, has no auditor sample pack and no deploy reconciliation, and showed 2 installs.",
+      "url": "https://marketplace.atlassian.com/apps/2617386973/audit-trail-and-compliance-analytics-for-jira"
+    },
+    {
+      "name": "Configuration audit and ledger apps (Sphior Ledger, Config Audit for Jira, Tamper-Evident Audit Log, Vellum Audit Trail)",
+      "where": "Atlassian Marketplace",
+      "what_it_does": "Track and report changes to Jira configuration (workflows, schemes, fields) and/or keep tamper-evident change logs. Some map reports to SOC 2/ISO 27001 controls, and Sphior lists J-SOX, four-eyes rollback and an auditor read-only role (vendor listings).",
+      "gap_or_overlap": "Same territory as Compliant Workflows for Jira (configuration) and Immutable Ledger for Jira (log integrity). A new entry should not compete here.",
+      "url": "https://marketplace.atlassian.com/apps/4197217154/sphior-ledger-for-jira-config-audit-log-change-history"
+    },
+    {
+      "name": "Vanta (Jira integration)",
+      "where": "outside Atlassian",
+      "what_it_does": "Imports Jira issues by label/JQL (title, assignee, status category, priority, labels, created/resolved dates). Runs tests such as security issues resolved within SLA, incident tasks completed, and offboarded users having an access ticket resolved within SLA. Can create Jira tickets from failing tests.",
+      "gap_or_overlap": "Covers SLA-style ticket tests well, but its guide describes no change-approval tests and it does not collect comments or approval details. It cannot see approver vs implementer, approval timing vs deploy, or the company's Confluence policy text. Complementary: an app could feed exceptions into these platforms.",
+      "url": "https://help.vanta.com/en/articles/14441707-jira-integration-guide"
+    },
+    {
+      "name": "Drata (Jira integration)",
+      "where": "outside Atlassian",
+      "what_it_does": "Syncs security and vulnerability Jira tickets selected by label or JQL as evidence. Creates or links Jira tickets from failing controls and tests, with automation rules.",
+      "gap_or_overlap": "Only tickets created or linked through Drata appear in Drata. No change-approval or changelog analysis was found in its docs, so the same gap applies as for Vanta.",
+      "url": "https://help.drata.com/en/articles/4663378-jira-integration-guide"
+    },
+    {
+      "name": "Secureframe (Jira integration)",
+      "where": "outside Atlassian",
+      "what_it_does": "Pulls Jira issues by per-requirement labels for five requirement categories. A product update describes monitoring Jira tickets tied to access, change and vulnerability management tests.",
+      "gap_or_overlap": "Label-driven ticket presence tests. No evidence was found that it reads issue history, transitions or JSM approval details. Its strength is cross-system GRC, not Jira-native control testing.",
+      "url": "https://support.secureframe.com/en/articles/15111698-jira"
+    }
+  ],
+  "atlassian_data_available": [
+    {
+      "data": "Issue changelogs: who changed which field (status, assignee, custom 'emergency' flag, approvals-related fields) and when, before/after values",
+      "product": "Jira",
+      "api_or_module": "GET /rest/api/3/issue/{issueIdOrKey}/changelog; POST /rest/api/3/changelog/bulkfetch (scope read:jira-work)",
+      "feasibility_note": "Bulk fetch accepts up to 1000 issues per request, can filter by up to 10 field IDs and is cursor-paginated. That makes period-population scans of several hundred changes practical within Forge limits. Requires Browse projects permission.",
+      "source_url": "https://dac-static.atlassian.com/cloud/jira/platform/swagger-v3.v3.json"
+    },
+    {
+      "data": "JSM approvals per request: approval name, finalDecision, createdDate, completedDate, and approvers[] with approver and approverDecision",
+      "product": "JSM",
+      "api_or_module": "GET /rest/servicedeskapi/request/{issueIdOrKey}/approval (scope read:servicedesk-request)",
+      "feasibility_note": "Enough to compare approver with reporter/assignee/transition author and approval completion time with the deploy or 'Implementing' transition time. Assessment from the OpenAPI schema: there is no per-approver decision timestamp, only approval-level dates, so per-approver timing may need the changelog.",
+      "source_url": "https://developer.atlassian.com/cloud/jira/service-desk/rest/api-group-request/"
+    },
+    {
+      "data": "JSM SLA cycles: completedCycles and ongoingCycle with startTime, stopTime, breachTime, breached, goalDuration, elapsedTime, remainingTime, paused, withinCalendarHours",
+      "product": "JSM",
+      "api_or_module": "GET /rest/servicedeskapi/request/{issueIdOrKey}/sla",
+      "feasibility_note": "Supports vulnerability-remediation, incident and access-request SLA controls and respects JSM calendars and pauses, which a created/resolved-date test (as in Vanta) does not.",
+      "source_url": "https://developer.atlassian.com/cloud/jira/service-desk/rest/api-group-request/"
+    },
+    {
+      "data": "Jira audit records (configuration changes, group/permission changes, with changedFrom/changedTo)",
+      "product": "Jira",
+      "api_or_module": "GET /rest/api/3/auditing/record (scope manage:jira-configuration)",
+      "feasibility_note": "Requires the Administer Jira global permission. Useful for 'who changed the approval step or workflow during the period', but needs admin-level install consent.",
+      "source_url": "https://dac-static.atlassian.com/cloud/jira/platform/swagger-v3.v3.json"
+    },
+    {
+      "data": "Confluence policy pages and their version history (version number, authorId, createdAt, message)",
+      "product": "Confluence",
+      "api_or_module": "GET /wiki/api/v2/pages/{id}; GET /pages/{id}/versions; GET /pages/{page-id}/versions/{version-number}",
+      "feasibility_note": "Lets the app find which policy version was in force on the date of each change or SLA breach, and show policy owner/approval history. Rule extraction from page text would use Rovo or an LLM with a human-confirmed rule table.",
+      "source_url": "https://dac-static.atlassian.com/cloud/confluence/openapi-v2.v3.json"
+    },
+    {
+      "data": "Deployments linked to Jira work items: ExternalDeployment with environment.type (PRODUCTION etc.), state (SUCCESSFUL, ROLLED_BACK...), createdAt, author, pipeline",
+      "product": "Teamwork Graph",
+      "api_or_module": "Teamwork Graph API: JiraWorkItem links ExternalDeployment relationship",
+      "feasibility_note": "Corrected after checking Atlassian's pages (call-the-teamwork-graph-api, limitations-and-considerations) on 2026-11-28. The API is in Forge Preview and available to all users. Limits: only apps installed in Jira or Confluence; installing needs organisation-admin permission; Atlassian recommends Runs on Atlassian (no egress) and plans controls on egress; API may change with 1 month's notice. No development-environment-only restriction is stated. Original note: This is the source for reconciling deploys to approved changes (population completeness). Release phase is Preview (some relationships EAP). It is only available to apps installed in Jira or Confluence, and the same deployment can appear twice if sent via both Jira Software and Teamwork Graph. The demo site has no Bitbucket, so deployment data must be seeded or ingested.",
+      "source_url": "https://developer.atlassian.com/platform/teamwork-graph/api-reference/object-types/ExternalDeployment/"
+    },
+    {
+      "data": "Rovo agent and actions: an auditor-facing agent that answers questions like 'show Q3 production changes approved by their own implementer'",
+      "product": "Rovo",
+      "api_or_module": "Forge manifest modules rovo:agent (key, name, prompt; optional actions, conversationStarters) + rovo:action",
+      "feasibility_note": "rovo:agent is not marked Preview. App agents only access data in the workspace where the app is installed. Atlassian screens agents for safety before deployment.",
+      "source_url": "https://developer.atlassian.com/platform/forge/manifest-reference/modules/rovo-agent/"
+    },
+    {
+      "data": "JSM product events for Forge",
+      "product": "JSM",
+      "api_or_module": "Forge events avi:jsm-entity:* (request-type, request-type-group, service-desk created/updated/deleted)",
+      "feasibility_note": "There are no approval, request or SLA events, so approval and SLA tests must run as periodic or on-demand scans rather than event-driven checks.",
+      "source_url": "https://developer.atlassian.com/platform/forge/events-reference/jira-service-management/"
+    }
+  ],
+  "problem_statements": [
+    {
+      "statement": "IT audit and SOC 2/ISO compliance managers struggle to test a full audit period's production changes for authorisation, testing and segregation of duties. The information is scattered: approvals in JSM approvals, who-did-what in the Jira changelog, deployments in Teamwork Graph/dev data, and the rule being tested in a Confluence change policy. An app could reconcile these into a change-control exception register and per-sample evidence pages, inside Jira and Confluence, at quarterly self-test time and when the auditor's sample request arrives. The team could then fix or document self-approvals, approvals after deploy, emergency changes without retro-review, edits after approval and unticketed deploys before the auditor finds them.",
+      "target_user": "IT audit / GRC manager who owns the change-management control (SOX ITGC or SOC 2 CC8.1 / ISO A.8.32)",
+      "pain_moment": "Quarter-end control self-test, and the week the external auditor sends a 20-25 item change sample (PBC) request",
+      "context_used": "JSM approvals (approver, decision, completedDate), Jira changelog (transition authors and times, emergency flag), Teamwork Graph ExternalDeployment (production deploys, author), Confluence change policy page and version",
+      "idea_shape": "Govern",
+      "category_2026": "Business Teams",
+      "bonus_fit": [
+        "Rovo agent",
+        "Teamwork Graph",
+        "Marketplace"
+      ],
+      "checks": {
+        "needs_atlassian_data": "yes: every test is computed from changelog, JSM approvals and deploy links already in Atlassian",
+        "one_specific_user": "yes: the control owner for change management in internal audit/GRC",
+        "demo_in_3_min": "yes: seed ~30 changes with 4 planted exceptions, run the period test, open the register and one generated evidence page",
+        "buildable_in_3_weeks": "partly: rule checks are straightforward, but deploy data must be seeded (no Bitbucket on the demo site) and Teamwork Graph API is Preview",
+        "different_from_existing": "partly: tests what happened over a period (operating effectiveness) rather than workflow config (Compliant Workflows), log integrity (Immutable Ledger) or approval gates; but small 2026 apps cover slices (Change Decision Evidence, MetaFrazo missing-approval signals)"
+      },
+      "risks": "Auditors may treat the app's register as untested 'information produced by the entity', so it must show its query, period and population source. Many companies approve via GitHub/GitLab PR reviews rather than JSM. The Marketplace niche is getting crowded with low-install apps."
+    },
+    {
+      "statement": "Compliance managers struggle to prove that what their Confluence policies promise (e.g. 'emergency changes approved within 24 hours', 'critical vulnerabilities fixed in 7 days', 'quarterly access reviews completed') actually happens. The policy text lives in versioned Confluence pages while the evidence lives in Jira/JSM approvals, SLA cycles and statuses. An app with a Rovo agent could turn the policy version in force into a confirmed rule table, measure Jira/JSM against it, and show 'policy says X / practice shows Y' on the policy page itself during audit readiness reviews. The team could then fix the practice or update an aspirational policy before the auditor compares the two.",
+      "target_user": "GRC / compliance manager who owns the policy set for SOC 2 or ISO 27001",
+      "pain_moment": "Pre-audit readiness review and the annual policy review cycle",
+      "context_used": "Confluence policy pages + page versions, JSM SLA cycles, JSM approvals, Jira changelog and statuses, Rovo agent for rule extraction and Q&A",
+      "idea_shape": "Connect",
+      "category_2026": "Business Teams",
+      "bonus_fit": [
+        "Rovo agent",
+        "MCP",
+        "Marketplace"
+      ],
+      "checks": {
+        "needs_atlassian_data": "yes: policy text and versions from Confluence, outcomes from Jira/JSM",
+        "one_specific_user": "yes: the policy owner in GRC",
+        "demo_in_3_min": "yes: open the change policy page, a macro shows '24h rule: 18/22 met, 4 exceptions' with links, the agent explains one",
+        "buildable_in_3_weeks": "partly: limit to 3-4 rule templates (approval window, SLA days, SoD, review cadence) with human confirmation of LLM-extracted values",
+        "different_from_existing": "yes: no tool found links Confluence policy text/version to Jira/JSM outcomes; Vanta/Drata test SLAs configured in their own tool"
+      },
+      "risks": "An LLM could misread policy wording, so rules must be confirmed by a human and versioned. The scope could spread across too many controls. Proving value requires policies that state measurable commitments."
+    },
+    {
+      "statement": "Change managers and Jira admins struggle to answer an auditor's sample request ('full history for these 20 changes') because ticket history, transitions, approvals, comments and linked deploys have to be screenshotted issue by issue. An app could take the sample list from a JSM request or Confluence page and generate one evidence page per item at PBC time, showing request, approval (who/when), test evidence link, implementer and deploy, with gaps flagged. They could then send a consistent, complete response in minutes instead of days.",
+      "target_user": "Change manager / Jira admin responding to auditor PBC requests",
+      "pain_moment": "When the auditor's sample list arrives, with a deadline of days",
+      "context_used": "Jira changelog, JSM approvals, comments/attachments, linked deployments, Confluence page creation",
+      "idea_shape": "Automate",
+      "category_2026": "Business Teams",
+      "bonus_fit": [
+        "Rovo agent",
+        "Marketplace"
+      ],
+      "checks": {
+        "needs_atlassian_data": "yes: entirely Jira/JSM history",
+        "one_specific_user": "yes: the person who answers PBC requests",
+        "demo_in_3_min": "yes: paste 10 keys, generate a Confluence evidence pack with flagged gaps",
+        "buildable_in_3_weeks": "yes: mostly read APIs plus page generation",
+        "different_from_existing": "partly: history exporters (SaaSJet, Time in Status) and Auditforge's AI narratives already cover much of this; only control-specific attributes and gap flags differ"
+      },
+      "risks": "Closest to existing history-report apps, so weaker on innovation. Works best as the output layer of statement 1 rather than as a standalone entry."
+    },
+    {
+      "statement": "Security and compliance leads struggle to show that vulnerabilities and incidents were remediated within policy SLAs, with documented risk acceptance for every miss. SLA cycles sit in JSM SLA fields, severity in priority/labels, and risk acceptances in comments or separate tickets. An app could surface an SLA-exception register in JSM that marks misses lacking a linked, approved risk acceptance, before the observation period closes, so they can document or escalate exceptions in time.",
+      "target_user": "Vulnerability management / security compliance lead",
+      "pain_moment": "Monthly control check and the run-up to period end",
+      "context_used": "JSM SLA cycles (breached, pauses, calendars), priority/labels, issue links to risk-acceptance tickets, Confluence vulnerability policy SLA table",
+      "idea_shape": "Surface",
+      "category_2026": "Business Teams",
+      "bonus_fit": [
+        "Rovo agent",
+        "Marketplace"
+      ],
+      "checks": {
+        "needs_atlassian_data": "yes: JSM SLA and link data",
+        "one_specific_user": "yes: the vulnerability management owner",
+        "demo_in_3_min": "yes: register of 5 breaches, 2 missing risk acceptances, one-click request for acceptance",
+        "buildable_in_3_weeks": "yes: SLA API plus link checks",
+        "different_from_existing": "no: Vanta already tests security-issue SLA resolution from Jira, and Drata syncs vulnerability tickets; only JSM calendar/pause awareness and the risk-acceptance link differ"
+      },
+      "risks": "Strong overlap with GRC platforms that target teams may already pay for. Scanner data (the real vulnerability source) usually lives outside Atlassian."
+    }
+  ],
+  "recommended_statement": "Assessment: build statement 1 (change-control exception register over a period's population), using statement 2's policy link as the differentiator, with statement 3's evidence pages as the output. Change management has the strongest evidence of the options: a PCAOB regulator observation, an audit firm calling self-approval an immediate exception, ISACA guidance and a 2026 Atlassian Community thread describing days of manual screenshots. It also uses the richest Atlassian-only context (changelog, JSM approvals, Teamwork Graph deployments, Confluence policy versions) and makes a clear 3-minute demo with planted exceptions. It must differ from existing configuration and ledger apps in specific ways. Compliant Workflows audits and fixes workflow configuration (statuses, transitions, required fields) for life-sciences validation, which concerns control design. Immutable Ledger hash-chains issue changes from install onward to prove log integrity and detect deletions, which concerns evidence integrity. The new entry should test operating effectiveness instead. It should read existing history for a chosen audit period, apply the company's own Confluence policy rules (version in force on each date), reconcile production deployments to approved changes so the population is complete, and output exceptions plus auditor-ready sample pages. It should not configure workflows or claim tamper-proof storage. It also has to be clearly broader than the narrow 2026 Marketplace apps (Change Decision Evidence, Auditforge, MetaFrazo), with policy-anchored rules and deploy reconciliation as the visible difference.",
+  "open_questions": [
+    "Would external auditors (SOX and SOC 2 CPA firms) rely on an app-generated exception register or evidence pack, or treat it as information produced by the entity needing its own testing? What query, period and population metadata must it show to be accepted?",
+    "Where do approvals actually live in target companies: JSM approval steps, Jira custom fields, GitHub/GitLab PR reviews, or chat? If mostly PR reviews, the app needs Teamwork Graph pull-request data (EAP/Preview) or an external connector.",
+    "Can production deployment records be reached for typical customers through Atlassian (Jira deployments from CI tools or Teamwork Graph connectors)? How do we seed realistic deploy data on a demo site without Bitbucket?",
+    "Does the JSM approvals API expose per-approver decision times anywhere (the schema shows approval-level createdDate/completedDate only), or must they be derived from the changelog?",
+    "Which rules do practitioners actually write into policies (emergency retro-approval window, CAB thresholds, SLA days)? Can an LLM extract them reliably enough with human confirmation?",
+    "Are the small 2026 Marketplace audit apps (Change Decision Evidence, Auditforge, MetaFrazo, Business Sign-off) actively developed? Any direct overlap needs re-checking just before submission.",
+    "Do GRC teams that already pay for Vanta/Drata/Secureframe want these checks inside Jira/Confluence, or exported into their GRC platform? Is an export or API to those tools needed?",
+    "How will the proposed AICPA Trust Services Criteria restructuring (periods beginning on or after 31 Dec 2027) renumber change-management criteria, and should control mappings be user-editable from day one?"
+  ]
+}
